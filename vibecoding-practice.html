@@ -773,7 +773,7 @@
           <h1 class="cover-title">AI 시대, 실전 바이브코딩 실습<br><span>"특수문자 콕콕"</span> 만들기</h1>
           <p class="cover-desc">
             전자결재·보고서 작성자를 위한 초경량 단축키 팝업 유틸리티를 직접 만들어봅니다.<br>
-            기획서 분석부터 데이터셋 연동, 코딩 AI 프롬프트 실행, 기능 테스트, MS 스토어 배포까지 전 과정을 단계별로 체험하세요.
+            기획서 분석부터 데이터셋 연동, 코딩 AI 프롬프트 실행, 기능 테스트까지 전 과정을 단계별로 체험하세요.
           </p>
           <div class="btn-row">
             <button class="btn-action primary" style="font-size:16px;padding:12px 24px;" onclick="goTo(1)">
@@ -791,8 +791,6 @@
             <div class="agenda-chip" onclick="goTo(2)"><div class="ch-num">STEP 02</div><div class="ch-txt">symbol.json 연동</div></div>
             <div class="agenda-chip" onclick="goTo(3)"><div class="ch-num">STEP 03</div><div class="ch-txt">AI 프롬프트 생성</div></div>
             <div class="agenda-chip" onclick="goTo(4)"><div class="ch-num">STEP 04</div><div class="ch-txt">기능 검증 테스트</div></div>
-            <div class="agenda-chip" onclick="goTo(5)"><div class="ch-num">STEP 05</div><div class="ch-txt">스토어 배포 절차</div></div>
-            <div class="agenda-chip" onclick="goTo(6)"><div class="ch-num">STEP 06</div><div class="ch-txt">소감 및 피드백</div></div>
           </div>
         </div>
       </section>
@@ -992,144 +990,9 @@
 
           <div class="btn-row">
             <button class="btn-action secondary" onclick="resetChecklist()">🔄 체크리스트 초기화</button>
-            <button class="btn-action next-step" id="btnChecklistNext" style="opacity:0.4;pointer-events:none;background:var(--text-light);" onclick="goTo(5)">
+            <button class="btn-action next-step" id="btnChecklistNext" style="opacity:0.4;pointer-events:none;background:var(--text-light);" onclick="showToast('🎉 수고하셨습니다!')">
               🔒 6개 항목을 모두 테스트하고 체크해주세요 (0/6)
             </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 6: MS 스토어 배포 안내 -->
-      <section class="slide" data-part="PART 5 · 스토어 배포" data-title="마이크로소프트 스토어 배포(심사) 절차">
-        <div class="slide-header">
-          <div>
-            <div class="part-badge purple">PART 5 · 스토어 배포</div>
-            <h2 class="slide-title">마이크로소프트 스토어(MS Store) 배포 & 심사 가이드</h2>
-            <p class="slide-sub">사내 배포를 넘어 전 세계 윈도우 사용자에게 안전하게 앱을 전달하는 4단계 프로세스</p>
-          </div>
-          <div class="slide-num-badge">06 / 07</div>
-        </div>
-
-        <div class="slide-body">
-          <div class="grid-4">
-            <div class="card" style="padding:18px;">
-              <span class="tag blue" style="margin-bottom:8px;">STEP 01</span>
-              <div class="card-title" style="font-size:17px;">파트너 센터 등록</div>
-              <p style="font-size:13px;color:var(--text-sub);line-height:1.55;">
-                개인 또는 기업 개발자 계정을 선택하고 본인·조직 확인을 완료합니다. 신규 등록 절차는 무료이며, 확인 절차에 시간이 걸릴 수 있습니다.
-              </p>
-            </div>
-            <div class="card" style="padding:18px;">
-              <span class="tag green" style="margin-bottom:8px;">STEP 02</span>
-              <div class="card-title" style="font-size:17px;">배포 방식 선택</div>
-              <p style="font-size:13px;color:var(--text-sub);line-height:1.55;">
-                <strong>MSIX</strong>로 패키징하거나 요건을 충족하는 EXE·MSI 설치 프로그램을 제출할 수 있습니다. EXE·MSI는 직접 호스팅·서명·업데이트 관리 등이 필요합니다.
-              </p>
-            </div>
-            <div class="card" style="padding:18px;">
-              <span class="tag" style="margin-bottom:8px;">STEP 03</span>
-              <div class="card-title" style="font-size:17px;">스토어 등록 정보</div>
-              <p style="font-size:13px;color:var(--text-sub);line-height:1.55;">
-                앱 이름 예약, 설명·스크린샷·연령 등급을 작성합니다. 개인정보 접근·수집·전송 여부를 정확히 확인하고 필요한 경우 처리방침 URL을 제공합니다.
-              </p>
-            </div>
-            <div class="card" style="padding:18px;">
-              <span class="tag purple" style="margin-bottom:8px;">STEP 04</span>
-              <div class="card-title" style="font-size:17px;">인증 심사 및 출시</div>
-              <p style="font-size:13px;color:var(--text-sub);line-height:1.55;">
-                보안·기술·정책 심사를 거칩니다. 심사는 최대 영업일 3일이 걸릴 수 있으며, 실제 소요 시간과 공개 시점은 달라질 수 있습니다.
-              </p>
-            </div>
-          </div>
-
-          <div class="card soft" style="margin-top:16px;padding:16px 20px;">
-            <div style="font-size:14px;font-weight:800;color:var(--text-main);margin-bottom:6px;display:flex;align-items:center;gap:8px;">
-              <span style="color:var(--accent);">💡</span> 스토어 제출 전 확인 사항
-            </div>
-            <div style="font-size:13px;color:var(--text-sub);line-height:1.6;display:flex;gap:24px;">
-              <div>• <strong>개인정보:</strong> 실제 접근·수집·전송 여부와 정책을 정확하게 작성합니다.</div>
-              <div>• <strong>권한:</strong> 앱 기능에 필요한 권한만 선언하고 제한된 기능은 사용 목적을 확인합니다.</div>
-              <div>• <strong>사용성:</strong> 앱의 실행·종료 방법과 주요 기능을 쉽게 알 수 있도록 안내합니다.</div>
-            </div>
-          </div>
-
-          <div class="btn-row">
-            <a class="btn-action secondary" href="https://partner.microsoft.com/dashboard" target="_blank" rel="noopener noreferrer">파트너 센터 ↗</a>
-            <a class="btn-action secondary" href="https://storedeveloper.microsoft.com/" target="_blank" rel="noopener noreferrer">개발자 계정 등록 ↗</a>
-            <button class="btn-action next-step" onclick="goTo(6)">다음: 교육 소감 작성하기 →</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 7: 교육 소감 입력 -->
-      <section class="slide" data-part="PART 6 · 실습 마무리" data-title="교육 참석 소감 및 피드백 등록">
-        <div class="slide-header" style="margin-bottom:14px;">
-          <div>
-            <div class="part-badge green" style="margin-bottom:6px;">PART 6 · 실습 마무리</div>
-            <h2 class="slide-title" style="font-size:32px;line-height:1.2;">교육 참석 소감 및 실습 피드백 등록</h2>
-            <p class="slide-sub" style="font-size:15px;margin-top:4px;">오늘 바이브코딩 실습을 마친 소감과 사내 업무 활용 계획을 남겨주세요. (서버에 안전하게 저장됩니다)</p>
-          </div>
-          <div class="slide-num-badge">07 / 07</div>
-        </div>
-
-        <div class="slide-body" style="justify-content: flex-start; padding-top: 6px;">
-          <div style="max-width:760px;margin:0 auto;width:100%;">
-            <!-- Centered Form Card -->
-            <div class="card" style="box-shadow: 0 8px 24px rgba(15,23,42,0.06); padding: 20px 26px;">
-              <div class="card-title" style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;">
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <span class="tag blue" style="font-size:11px;padding:3px 8px;">소감 작성</span>
-                  <span style="font-size:15px;">피드백 작성하기</span>
-                </div>
-                <span id="fbEditNotice" style="display:none;font-size:11px;font-weight:700;color:#2563eb;background:#eff6ff;padding:3px 8px;border-radius:20px;border:1px solid #bfdbfe;">✏️ 작성한 소감 수정 모드</span>
-              </div>
-              <form class="fb-form" id="feedbackForm" onsubmit="submitFeedback(event)">
-                <!-- 2 Column Row for Name and Star Rating -->
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px;">
-                  <div>
-                    <label style="font-size:12px;font-weight:750;color:var(--text-sub);margin-bottom:4px;display:block;">성함 / 소속</label>
-                    <input type="text" id="fbName" class="fb-input" style="width:100%;font-size:13px;padding:9px 12px;height:42px;box-sizing:border-box;" placeholder="예: 기획예산과 홍길동" required>
-                  </div>
-
-                  <!-- Star Rating Section -->
-                  <div style="background:#f8fafc;padding:6px 14px;border-radius:10px;border:1.5px solid var(--border);display:flex;flex-direction:column;justify-content:center;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
-                      <label style="font-size:12px;font-weight:750;color:var(--text-sub);display:flex;align-items:center;gap:4px;">
-                        ⭐ 실습 만족도 별점 <span style="font-size:10px;font-weight:600;color:var(--text-light);">(0.5단위 · 비필수)</span>
-                      </label>
-                      <button type="button" id="btnClearRating" onclick="resetRating()" style="background:none;border:none;font-size:10px;color:#94a3b8;cursor:pointer;text-decoration:underline;">별점 지우기</button>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:10px;">
-                      <div id="starPicker" class="star-picker" style="display:inline-flex;gap:3px;cursor:pointer;">
-                        <!-- JS dynamically initializes 5 stars -->
-                      </div>
-                      <div id="starScoreText" style="font-size:12px;font-weight:800;color:#d97706;min-width:65px;">선택 안 함</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div style="margin-bottom:12px;">
-                  <label style="font-size:12px;font-weight:750;color:var(--text-sub);margin-bottom:4px;display:block;">실습 소감 및 업무 적용 계획</label>
-                  <textarea id="fbText" class="fb-input fb-textarea" style="width:100%;height:125px;min-height:125px;max-height:150px;font-size:13px;padding:10px 12px;box-sizing:border-box;line-height:1.5;" placeholder="오늘 실습에서 느낀 점, AI 코딩 도구 활용 소감, 또는 향후 업무에서 만들어보고 싶은 도구를 자유롭게 적어주세요." required></textarea>
-                  <div style="font-size:11.5px;color:#64748b;margin-top:6px;line-height:1.4;">
-                    * 적어주신 강의 평가 의견은 더 나은 교육을 제공하기위해 참고하겠습니다.
-                  </div>
-                </div>
-
-                <div id="fbExistingAlert" style="display:none;margin-bottom:10px;padding:8px 12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;font-size:11px;color:#1d4ed8;line-height:1.4;">
-                  💡 이 브라우저에서 이전에 등록한 소감이 불러와졌습니다. 내용을 수정하고 아래 버튼을 누르면 수정 반영됩니다.
-                </div>
-
-                <button type="submit" class="btn-action primary" style="width:100%;justify-content:center;padding:11px 16px;font-size:14px;font-weight:750;" id="fbSubmitBtn">
-                  🚀 소감 등록하기
-                </button>
-              </form>
-            </div>
-          </div>
-
-          <div class="btn-row" style="margin-top:14px;justify-content:space-between;">
-            <button class="btn-action secondary" style="padding:8px 16px;font-size:13px;" onclick="goTo(0)">🏠 실습 메인으로 돌아가기</button>
-            <span style="font-size:12px;color:var(--text-light);align-self:center;">수고하셨습니다! 바이브코딩으로 업무 효율을 극대화해보세요.</span>
           </div>
         </div>
       </section>
@@ -1375,7 +1238,7 @@ function updateChecklistProgress() {
     btnNext.style.opacity = '1';
     btnNext.style.pointerEvents = 'auto';
     btnNext.style.background = 'var(--green)';
-    btnNext.textContent = '🎉 모든 검증 완료! 스토어 배포 절차로 이동 →';
+    btnNext.textContent = '🎉 모든 검증 완료! 수고하셨습니다!';
   } else {
     btnNext.style.opacity = '0.4';
     btnNext.style.pointerEvents = 'none';
