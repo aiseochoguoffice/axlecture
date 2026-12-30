@@ -1466,6 +1466,42 @@
       justify-content: space-between;
       gap: 20px;
     }
+    .btn-example-popup {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: 1px solid #1d4ed8;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      flex-shrink: 0;
+    }
+    .btn-example-popup:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.36);
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    }
+    .btn-example-popup:active {
+      transform: translateY(0);
+    }
+    .btn-example-popup svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
 
     /* Slide 9: Interactive '개인정보 보호법 제15조' clickable mark & blue bottom-right popup */
     #slide-9 { position: relative; }
