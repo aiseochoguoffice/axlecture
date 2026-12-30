@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122744">
+  <meta name="description" content="서초구 업무용 플랫폼 및 프로그램 8종의 주요 기능, 이용 대상, 접속 및 시연 정보를 한눈에 확인하세요.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%232563eb'/%3E%3Ctext x='18' y='23' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='800' font-size='14'%3EAX%3C/text%3E%3C/svg%3E">
+<title>서초구 업무용 플랫폼 & 프로그램 | 업무를 더 간편하게</title>
+  <style>
+    :root {
+      --navy: #112844;
+      --navy2: #183a5a;
+      --ink: #152b42;
+      --muted: #637487;
+      --line: #e1e8ee;
+      --paper: #f5f8fa;
+      --white: #ffffff;
+      --teal: #0d8b84;
+      --teal-light: #d8faf0;
+      --sky: #eef7ff;
+      --shadow: 0 16px 48px rgba(15, 40, 61, .065);
+      --radius: 22px;
+    }
+    *, *::before, *::after {box-sizing: border-box;}
+    html {scroll-behavior:smooth; scroll-padding-top:95px;}
+    body {margin:0; font-family:Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif; color:var(--ink); background:var(--paper); letter-spacing:-.025em; -webkit-font-smoothing:antialiased;}
+    a {color:inherit; text-decoration:none;}
+    button, input {font:inherit;}
+    button {cursor:pointer;}
+    svg {display:block; flex:none;}
+    .icon {width:19px;height:19px;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+    .container {width:min(1160px, calc(100% - 64px));margin:0 auto;}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+    :focus-visible {outline:3px solid #26b4aa;outline-offset:4px;}
+
+    .topbar {height:72px;background:#fff;border-bottom:1px solid #e7edf1;position:sticky;top:0;z-index:20;}
+    .top-inner {height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+    .brand {display:inline-flex;align-items:center;gap:12px;font-weight:850;font-size:18px;letter-spacing:-.045em;white-space:nowrap;}
+    .brand-mark {width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--navy);color:#fff;position:relative;overflow:hidden;}
+    .brand-mark::after {content:"";position:absolute;right:-11px;bottom:-17px;width:31px;height:31px;border:7px solid #62dbbe;border-radius:50%;}
+    .brand-mark span {font-size:18px;letter-spacing:-.1em;position:relative;z-index:1;}
+    .top-nav {display:flex;gap:31px;align-items:center;font-size:14px;font-weight:650;color:#5c697a;}
+    .top-nav a:hover {color:var(--teal);}
+    .nav-pill {display:inline-flex;gap:8px;align-items:center;background:#edf5f3;border:1px solid #dceee9;color:#176e65!important;border-radius:100px;padding:9px 14px;font-weight:750;white-space:nowrap;}
+    .nav-pill .dot {width:6px;height:6px;border-radius:50%;background:#17a48b;}
+
+    .hero {background:linear-gradient(118deg, #112844 2%, #183b59 53%, #0c615b 118%);position:relative;overflow:hidden;color:#fff;}
+    .hero::before {content:"";position:absolute;inset:0;opacity:.30;background-image:radial-gradient(circle at 8% 15%,#57bdc3 0,transparent 28%),radial-gradient(circle at 89% 83%,#1eb997 0,transparent 34%);pointer-events:none;}
+    .hero::after {content:"";position:absolute;width:730px;height:730px;border:1px solid rgba(255,255,255,.08);border-radius:50%;left:44%;top:-310px;box-shadow:0 0 0 110px rgba(255,255,255,.018),0 0 0 220px rgba(255,255,255,.012);pointer-events:none;}
+    .hero-inner {display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:center;min-height:510px;padding:73px 0 80px;position:relative;z-index:1;}
+    .eyebrow {display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#8eede0;}
+    .eyebrow::before {content:"";height:2px;width:22px;background:#87e7d7;}
+    .hero h1 {font-size:clamp(35px,4.1vw,54px);line-height:1.28;letter-spacing:-.065em;font-weight:830;margin:21px 0 19px;word-break:keep-all;}
+    .hero h1 em {font-style:normal;color:#84e7cc;}
+    .hero-desc {color:#c6d6e1;font-size:16px;line-height:1.9;max-width:500px;word-break:keep-all;margin:0;}
+    .hero-actions {display:flex;flex-wrap:wrap;gap:12px;margin:31px 0 36px;}
+    .btn {display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;padding:12px 19px;border-radius:11px;font-size:14px;font-weight:800;transition:transform .2s,background .2s,border-color .2s;white-space:nowrap;}
+    .btn:hover {transform:translateY(-2px);}
+    .btn-primary {background:#73e1c4;color:#103b43;}
+    .btn-primary:hover {background:#9af0d7;}
+    .btn-ghost {background:rgba(255,255,255,.045);color:#fff;border-color:rgba(255,255,255,.27);}
+    .btn-ghost:hover {background:rgba(255,255,255,.13);}
+    .hero-stats {display:flex;gap:30px;align-items:center;}
+    .hero-stat {padding-right:30px;border-right:1px solid rgba(232,247,252,.2);}
+    .hero-stat:last-child {padding-right:0;border:0;}
+    .hero-stat strong {font-size:25px;font-weight:850;letter-spacing:-.04em;display:block;line-height:1.18;}
+    .hero-stat span {display:block;color:#acc8d3;font-size:12px;margin-top:7px;letter-spacing:-.02em;}
+
+    .hero-visual {position:relative;max-width:510px;width:100%;justify-self:end;}
+    .workboard {border:1px solid rgba(223,247,246,.25);background:rgba(244,253,255,.095);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:17px;border-radius:22px;box-shadow:0 30px 70px rgba(4,22,39,.18);transform:rotate(-1.2deg);}
+    .workboard-top {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 14px;}
+    .workboard-logo {display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;letter-spacing:-.025em;}
+    .workboard-dots {display:flex;gap:5px;}
+    .workboard-dots span {width:6px;height:6px;background:rgba(255,255,255,.35);border-radius:100%;}
+    .workboard-body {background:#f9fcff;border-radius:15px;padding:18px;color:var(--ink);box-shadow:0 16px 48px rgba(0,25,40,.13);}
+    .board-greeting {font-size:11px;font-weight:800;color:#607f90;letter-spacing:.09em;margin:0 0 7px;}
+    .board-question {font-size:18px;font-weight:820;margin:0 0 16px;line-height:1.5;}
+    .board-flow {display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+    .flow-step {border:1px solid #e2eaf0;border-radius:12px;padding:11px 9px 12px;background:#fff;min-height:94px;}
+    .flow-step:nth-child(2){background:#edf9f7;border-color:#d3efe7;}
+    .flow-step:nth-child(3){background:#f0f5ff;border-color:#e1eaf7;}
+    .flow-step .step-circle {width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#eaf3f7;color:#2b7087;margin-bottom:10px;}
+    .flow-step:nth-child(2) .step-circle {background:#d3f5e8;color:#148d73;}
+    .flow-step:nth-child(3) .step-circle {background:#dfeafd;color:#4e74b9;}
+    .flow-step strong {font-size:12px;display:block;letter-spacing:-.035em;}
+    .flow-step small {font-size:10px;color:#8293a4;display:block;margin-top:4px;}
+    .board-bottom {display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:12px 12px 4px;border-top:1px solid #e8edf0;color:#638090;font-size:11px;font-weight:650;}
+    .live-dot {display:inline-block;width:7px;height:7px;border-radius:50%;background:#19ae8a;margin-right:6px;}
+    .floating-card {position:absolute;right:-14px;bottom:-27px;border-radius:12px;padding:12px 15px;display:flex;align-items:center;gap:10px;color:#184a4a;background:#ecfff8;border:1px solid rgba(27,146,111,.12);box-shadow:0 13px 37px rgba(0,22,45,.18);transform:rotate(2deg);}
+    .floating-card .icon {color:#169e7c;}
+    .floating-card strong {font-size:12px;display:block;}
+    .floating-card span {font-size:10px;color:#648780;}
+
+    .notice-wrap {margin-top:-29px;position:relative;z-index:2;}
+    .notice {background:#fff;border:1px solid #e4ecf0;border-radius:17px;box-shadow:var(--shadow);display:flex;gap:18px;align-items:flex-start;padding:21px 25px;}
+    .notice-icon {display:grid;place-items:center;color:#087c78;background:#e6f8f4;border-radius:12px;width:42px;height:42px;flex:none;}
+    .notice-content strong {font-size:14px;font-weight:840;display:block;margin-bottom:6px;}
+    .notice-content p {font-size:13px;line-height:1.8;color:#647486;margin:0;word-break:keep-all;}
+    .notice-content b {color:#24465a;font-weight:800;}
+
+    .section {padding:79px 0 40px;}
+    .section-heading {display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:24px;}
+    .section-kicker {font-size:12px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+    h2 {font-size:clamp(26px,3vw,34px);font-weight:870;letter-spacing:-.055em;line-height:1.32;margin:0;}
+    .section-subtitle {color:var(--muted);font-size:14px;line-height:1.7;margin:9px 0 0;}
+    .result-count {font-size:13px;font-weight:750;color:#6d8090;padding-bottom:3px;white-space:nowrap;}
+    .result-count b {color:var(--teal);}
+    .toolbar {display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:25px;}
+    .filters {display:flex;gap:8px;flex-wrap:wrap;}
+    .filter {padding:10px 14px;border-radius:100px;border:1px solid #dfe7ec;background:#fff;color:#68798a;font-size:13px;font-weight:780;transition:background .15s,color .15s,border-color .15s;}
+    .filter:hover {border-color:#70c6b6;color:#086f67;}
+    .filter[aria-pressed="true"] {background:#163e51;border-color:#163e51;color:#fff;}
+    .filter .tiny-count {opacity:.72;font-size:11px;margin-left:3px;}
+    .search-wrap {display:flex;align-items:center;gap:8px;flex:0 0 250px;border:1px solid #dfe7ec;background:#fff;border-radius:12px;padding:0 13px;color:#92a1ae;transition:border-color .2s;}
+    .search-wrap:focus-within {border-color:#2baa96;box-shadow:0 0 0 3px rgba(27,166,140,.13);}
+    .search-wrap .icon {width:17px;height:17px;}
+    .search-wrap input {border:none;outline:none!important;box-shadow:none!important;background:transparent;color:var(--ink);width:100%;min-width:0;font-size:13px;padding:12px 0;}
+    .search-wrap input::placeholder {color:#9aa9b6;}
+
+    .service-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch;}
+    .service-card {background:#fff;border:1px solid #e1e9ee;border-radius:var(--radius);padding:27px;box-shadow:0 3px 13px rgba(20,50,70,.026);display:flex;flex-direction:column;transition:border-color .2s,transform .2s,box-shadow .2s;min-width:0;}
+    .service-card:hover {border-color:#c3dedb;transform:translateY(-3px);box-shadow:0 16px 33px rgba(13,47,69,.07);}
+    .service-card[hidden] {display:none!important;}
+    .service-card.featured {grid-column:1 / -1;padding:33px 35px;background:linear-gradient(115deg,#ffffff 0%,#ffffff 58%,#f2fbfa 100%);border:1px solid #bfdcd8;}
+    .feature-layout {display:grid;grid-template-columns:1.14fr .86fr;gap:35px;align-items:center;}
+    .card-head {display:flex;justify-content:space-between;align-items:flex-start;gap:13px;margin-bottom:17px;}
+    .card-heading {display:flex;gap:13px;align-items:center;min-width:0;}
+    .card-icon {width:48px;height:48px;display:grid;place-items:center;border-radius:14px;flex:none;}
+    .card-icon .icon {width:24px;height:24px;stroke-width:1.75;}
+    .icon-ai {background:#e0f5f0;color:#068a76;}
+    .icon-admin {background:#ebf2ff;color:#4673b2;}
+    .icon-file {background:#fff1e9;color:#c77339;}
+    .icon-chart {background:#f0eaff;color:#7952b3;}
+    .icon-excel {background:#edf3f1;color:#5b7a70;}
+    .icon-knowledge {background:#e9f1fc;color:#4974a4;}
+    .icon-law {background:#fff0e5;color:#bb7141;}
+    .card-index {font-size:11px;font-weight:800;color:#8596a4;letter-spacing:.06em;margin:0 0 5px;}
+    .card-title {font-size:21px;font-weight:850;letter-spacing:-.055em;line-height:1.35;margin:0;word-break:keep-all;}
+    .featured .card-title {font-size:27px;}
+    .status {display:inline-flex;align-items:center;gap:6px;border-radius:100px;padding:6px 10px;font-size:11px;font-weight:800;white-space:nowrap;flex:none;}
+    .status::before {content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
+    .status-active {background:#e6f8ef;color:#118d68;}
+    .status-public {background:#ebf2ff;color:#356cb3;}
+    .status-off {background:#f1f3f5;color:#78828e;}
+    .card-desc {font-size:14px;line-height:1.84;color:#647689;margin:0 0 17px;word-break:keep-all;}
+    .featured .card-desc {font-size:15px;max-width:580px;}
+    .tag-list {display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px;}
+    .tag {font-size:12px;font-weight:720;color:#52697b;background:#f4f7fa;border:1px solid #e8eef2;padding:6px 9px;border-radius:7px;}
+    .featured .tag {background:#fff;}
+    .mini-meta {display:flex;gap:9px 17px;flex-wrap:wrap;padding:14px 0 0;margin-top:auto;border-top:1px solid #edf1f4;color:#6a7d8e;font-size:12px;}
+    .mini-meta span {display:inline-flex;align-items:center;gap:5px;}
+    .mini-meta b {color:#355168;font-weight:750;}
+    .card-actions {display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;align-items:center;}
+    .link-main, .link-secondary {display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;font-size:12.5px;font-weight:800;min-height:38px;padding:10px 13px;transition:transform .16s,background .16s;}
+    .link-main {background:#173e50;color:#fff;}
+    .link-main:hover {background:#0a746c;transform:translateY(-1px);}
+    .link-secondary {background:#f1f5f7;color:#31536a;border:1px solid #e4ebef;}
+    .ts-urbanai-link[hidden] {display:none !important;}
+    .link-secondary:hover {background:#e5eff2;transform:translateY(-1px);}
+    .link-main .icon, .link-secondary .icon {width:15px;height:15px;}
+    .link-disabled {display:inline-flex;align-items:center;min-height:38px;padding:10px 13px;border-radius:10px;background:#edf0f2;color:#8b97a0;font-size:12.5px;font-weight:760;cursor:not-allowed;}
+    .card-detail {background:#f5f9fa;border:1px solid #e9eff1;border-radius:12px;padding:13px 15px;font-size:12px;line-height:1.8;color:#637787;margin:0 0 15px;word-break:keep-all;}
+    .card-detail strong {font-weight:800;color:#2b5467;}
+    .card-detail.warn {background:#faf8f3;border-color:#efe9df;}
+    .card-detail.warn strong {color:#806348;}
+    .card-detail small {font-size:11px;color:#7a8790;}
+    .featured .card-actions {margin-top:23px;}
+    .featured .link-main {background:#0d8179;}
+    .featured .link-main:hover {background:#09685f;}
+    .feature-graphic {display:flex;flex-direction:column;gap:13px;max-width:390px;width:100%;justify-self:end;}
+    .graphic-label {display:flex;align-items:center;gap:7px;color:#47877c;font-size:11px;font-weight:850;letter-spacing:.06em;}
+    .graphic-label::before {content:"";width:7px;height:7px;background:#22b19a;border-radius:50%;}
+    .graphic-rail {border:1px solid #d6e9e5;background:rgba(255,255,255,.8);border-radius:14px;padding:12px;display:flex;align-items:center;gap:11px;}
+    .rail-no {width:33px;height:33px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:870;color:#048d78;background:#e1f8f0;flex:none;}
+    .graphic-rail:nth-of-type(3) .rail-no {color:#286eaa;background:#eaf3ff;}
+    .graphic-rail:nth-of-type(4) .rail-no {color:#7c66a8;background:#f2edff;}
+    .rail-body {flex:1;min-width:0;}
+    .rail-body strong {display:block;font-size:13px;font-weight:830;}
+    .rail-body small {display:block;color:#8297a0;margin-top:3px;font-size:11px;}
+    .graphic-rail .icon {color:#8ebbb2;width:16px;height:16px;}
+    .graphic-foot {text-align:right;color:#70a096;font-size:11px;font-weight:750;margin-top:2px;}
+    .subtle-address {font-size:11px;color:#82929f;line-height:1.6;margin:12px 0 0;overflow-wrap:anywhere;}
+
+    .empty {display:none;padding:70px 20px;text-align:center;border:1px dashed #c9d7de;background:#fff;border-radius:18px;}
+    .empty.show {display:block;}
+    .empty .icon {width:35px;height:35px;margin:0 auto 14px;color:#98a8b3;}
+    .empty strong {font-size:16px;}
+    .empty p {color:#7d8d99;font-size:13px;}
+    .empty button {border:none;background:#163e51;color:white;border-radius:9px;padding:10px 15px;font-weight:750;}
+
+    .how-section {padding:48px 0 88px;}
+    .how-panel {background:#eaf2f4;border:1px solid #dfebed;border-radius:24px;padding:35px;display:grid;grid-template-columns:.7fr 1.3fr;gap:42px;align-items:center;}
+    .how-label {display:block;color:#14837c;font-weight:850;letter-spacing:.1em;font-size:11px;margin-bottom:9px;}
+    .how-panel h2 {font-size:25px;}
+    .how-panel p {font-size:13px;line-height:1.8;color:#667e8b;margin:12px 0 0;word-break:keep-all;}
+    .how-items {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+    .how-item {background:#fff;border:1px solid #deeaed;border-radius:14px;padding:18px 15px;min-width:0;}
+    .how-item .icon {width:22px;height:22px;color:#138a7d;margin-bottom:12px;}
+    .how-item strong {display:block;font-size:13px;line-height:1.5;font-weight:850;margin-bottom:7px;}
+    .how-item span {font-size:11.5px;color:#768c99;line-height:1.7;display:block;word-break:keep-all;}
+    .footer {background:#112844;color:#c0d0db;padding:30px 0;}
+    .footer-inner {display:flex;justify-content:space-between;gap:20px;align-items:center;}
+    .footer strong {font-size:14px;display:block;color:#fff;margin-bottom:7px;}
+    .footer p {font-size:11.5px;line-height:1.7;margin:0;color:#a8bdcb;}
+    .footer a {font-size:12px;color:#cbe9e3;border-bottom:1px solid rgba(203,233,227,.5);padding-bottom:3px;white-space:nowrap;}
+    .back-top {position:fixed;bottom:23px;right:23px;width:41px;height:41px;border-radius:13px;border:1px solid #dbe6e9;background:#fff;box-shadow:0 7px 23px rgba(8,36,60,.13);color:#244a60;display:grid;place-items:center;z-index:8;opacity:0;pointer-events:none;transform:translateY(7px);transition:opacity .2s,transform .2s;}
+    .back-top.visible {opacity:1;pointer-events:auto;transform:none;}
+    .back-top .icon {width:19px;height:19px;}
+
+    @media (max-width: 1060px) {
+      .hero-inner {gap:25px;}
+      .hero h1 {font-size:41px;}
+      .hero-stats {gap:17px;}
+      .hero-stat {padding-right:17px;}
+      .toolbar {align-items:flex-start;flex-direction:column;}
+      .search-wrap {flex:0 1 auto;width:100%;max-width:380px;}
+    }
+    @media (max-width: 790px) {
+      .container {width:min(100% - 36px, 650px);}
+      .topbar {height:64px;}
+      .brand {font-size:16px;}
+      .top-nav a:not(.nav-pill) {display:none;}
+      .nav-pill {font-size:11px;padding:8px 10px;}
+      .hero-inner {grid-template-columns:1fr;padding:57px 0 75px;gap:37px;}
+      .hero h1 {font-size:clamp(34px,7.2vw,46px);}
+      .hero-desc {font-size:14px;}
+      .hero-visual {max-width:465px;justify-self:center;}
+      .hero-stats {gap:22px;}
+      .hero-stat {padding-right:22px;}
+      .notice {padding:19px;gap:13px;}
+      .section {padding-top:65px;}
+      .service-grid {grid-template-columns:1fr;}
+      .service-card.featured {grid-column:auto;padding:27px;}
+      .feature-layout {grid-template-columns:1fr;gap:22px;}
+      .feature-graphic {max-width:none;}
+      .graphic-rail {padding:10px 12px;}
+      .how-panel {grid-template-columns:1fr;gap:23px;padding:24px;}
+      .how-items {grid-template-columns:repeat(3,1fr);}
+    }
+    @media (max-width: 510px) {
+      .brand-mark {width:31px;height:31px;border-radius:9px;}
+      .brand {font-size:14px;gap:8px;}
+      .nav-pill {font-size:10px;}
+      .hero-inner {padding:47px 0 69px;}
+      .hero h1 {font-size:34px;margin-top:16px;}
+      .hero-desc {font-size:13.5px;}
+      .hero-actions {margin:25px 0 30px;}
+      .btn {padding:11px 13px;font-size:12px;}
+      .hero-stat strong {font-size:22px;}
+      .hero-stat span {font-size:10px;}
+      .hero-stat {padding-right:13px;}
+      .hero-stats {gap:13px;}
+      .workboard {padding:12px;}
+      .workboard-body {padding:13px;}
+      .board-question {font-size:15px;}
+      .flow-step {padding:9px 7px;min-height:85px;}
+      .flow-step strong {font-size:10.5px;}
+      .flow-step small {font-size:9px;}
+      .floating-card {right:0;bottom:-26px;padding:9px 11px;}
+      .notice {flex-direction:column;}
+      .notice-content p {font-size:12px;}
+      .section-heading {align-items:flex-start;}
+      .section-heading .result-count {align-self:end;font-size:11px;}
+      .filters {gap:7px;}
+      .filter {padding:8px 11px;font-size:12px;}
+      .card-head {gap:6px;}
+      .card-heading {gap:10px;}
+      .card-icon {height:43px;width:43px;}
+      .card-title {font-size:19px;}
+      .featured .card-title {font-size:24px;}
+      .service-card {padding:22px;}
+      .service-card.featured {padding:23px;}
+      .card-desc {font-size:13px;}
+      .how-items {grid-template-columns:1fr;}
+      .how-item {display:grid;grid-template-columns:28px 1fr;gap:1px 12px;padding:13px;align-items:start;}
+      .how-item .icon {grid-row:1/3;margin:4px 0 0;}
+      .how-item strong {margin-bottom:1px;}
+      .footer-inner {align-items:flex-start;flex-direction:column;}
+      .footer {padding:27px 0;}
+    }
+    @media print {
+      .topbar {position:static;}
+      .hero {background:#112844!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+      .top-nav,.toolbar,.back-top,.card-actions,.hero-actions {display:none!important;}
+      .hero-inner {min-height:0;padding:35px 0;}
+      .service-card {break-inside:avoid;box-shadow:none;}
+      .notice-wrap {margin-top:15px;}
+      .section {padding-top:35px;}
+      .how-section {padding:20px 0;}
+    }
+    @media (prefers-reduced-motion: reduce) {html {scroll-behavior:auto;}*,*::before,*::after {transition-duration:0s!important;animation-duration:0s!important;}}
+
+    /* 즉시로 라이트 체험: 기존 랜딩 스타일과 격리 */
+    .law-demo-section {padding:34px 0 36px;scroll-margin-top:96px;}
+    .law-demo-card {background:#fff;border:1px solid #dfeae8;border-radius:24px;padding:34px;box-shadow:var(--shadow);}
+    .law-demo-layout {display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:35px;align-items:center;}
+    .law-demo-kicker {display:inline-flex;align-items:center;gap:8px;color:#0d8b84;font-size:11px;font-weight:850;letter-spacing:.11em;margin-bottom:12px;}
+    .law-demo-kicker .icon {width:16px;height:16px;}
+    .law-demo-intro h2 {font-size:clamp(23px,2.6vw,30px);line-height:1.4;letter-spacing:-.045em;word-break:keep-all;}
+    .law-demo-intro > p {font-size:13.5px;color:#667b8b;line-height:1.9;margin:13px 0 21px;word-break:keep-all;}
+    .law-demo-steps {display:flex;flex-direction:column;gap:9px;}
+    .law-demo-step {display:flex;align-items:center;gap:11px;color:#3e5b6c;font-size:13px;font-weight:700;}
+    .law-demo-step span {display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:9px;background:#e3f6f1;color:#0b8678;font-size:11px;font-weight:850;}
+    .law-demo-intro .law-demo-link {display:inline-flex;align-items:center;gap:7px;margin-top:24px;padding:10px 14px;border-radius:10px;background:#0d8179;color:white;font-weight:800;font-size:12.5px;transition:background .15s;}
+    .law-demo-intro .law-demo-link:hover {background:#08695f;}
+    .law-demo-link .icon {height:15px;width:15px;}
+    .law-demo-window {overflow:hidden;min-width:0;border:1px solid #dce6ea;border-radius:17px;background:#f9fbfc;box-shadow:0 4px 13px rgba(15,40,61,.035);}
+    .law-demo-window-head {padding:13px 16px;background:#eff5f7;border-bottom:1px solid #dfe9ee;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;}
+    .law-demo-file {display:inline-flex;align-items:center;gap:7px;color:#486578;font-size:12px;font-weight:800;}
+    .law-demo-file .icon {height:16px;width:16px;color:#6c8a99;}
+    .law-demo-chip {border-radius:999px;border:1px solid #cfe7df;padding:5px 9px;background:#e9f8f2;color:#14846f;font-size:10.5px;font-weight:800;}
+    .law-demo-document {margin:15px;background:#fff;border:1px solid #e3ebef;border-radius:12px;padding:21px 20px;font-size:14px;line-height:2.3;color:#385268;word-break:keep-all;user-select:text;-webkit-user-select:text;}
+    .law-demo-document-title {font-size:11px;font-weight:850;color:#91a0aa;letter-spacing:.07em;line-height:1;margin:0 0 13px;}
+    .law-demo-term {display:inline;border-radius:4px;background:#def4eb;border-bottom:1.5px solid #20a886;color:#086b62;font-weight:850;cursor:pointer;padding:2px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+    .law-demo-term:hover,.law-demo-term:focus-visible {background:#bbebda;color:#07594f;}
+    .law-demo-foot {font-size:11px;color:#788f9d;padding:0 16px 16px;line-height:1.7;}
+    .law-demo-foot kbd {background:#eaf1f3;border:1px solid #d8e4e8;padding:2px 5px;border-radius:5px;color:#24566b;font-family:inherit;font-size:11px;font-weight:800;}
+    .law-demo-popup[hidden] {display:none!important;}
+    .law-demo-popup {position:fixed;right:23px;bottom:77px;z-index:35;width:min(390px,calc(100vw - 32px));background:white;border:1px solid #bbe0d6;border-radius:16px;overflow:hidden;box-shadow:0 23px 68px rgba(13,48,58,.21);animation:law-demo-appear .2s ease-out;}
+    .law-demo-popup-header {display:flex;align-items:center;gap:8px;background:linear-gradient(105deg,#0e8177,#177d86);color:#fff;padding:13px 15px;font-size:13px;font-weight:850;}
+    .law-demo-popup-header .icon {width:18px;height:18px;}
+    .law-demo-popup-close {background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:7px;width:28px;height:28px;font-size:22px;font-weight:500;line-height:1;margin-left:auto;display:grid;place-items:center;}
+    .law-demo-popup-close:hover {background:rgba(255,255,255,.26);}
+    .law-demo-popup-content {padding:17px 17px 15px;}
+    .law-demo-popup-eyebrow {font-size:11px;color:#0e8478;font-weight:800;line-height:1.6;margin:0 0 6px;}
+    .law-demo-popup-title {font-size:15px;font-weight:850;color:#143a4b;line-height:1.55;margin:0 0 10px;}
+    .law-demo-popup-clause {background:#f4f8f9;border:1px solid #e3ecef;border-radius:10px;padding:12px 13px;color:#415c6c;font-size:12.5px;line-height:1.85;max-height:205px;overflow:auto;}
+    .law-demo-popup-clause p {margin:0 0 7px;}
+    .law-demo-popup-clause p:last-child {margin-bottom:0;}
+    .law-demo-popup-note {font-size:10.5px;color:#82929e;line-height:1.7;margin:10px 0 0;}
+    @keyframes law-demo-appear {from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+    @media (max-width:790px) {
+      .law-demo-card {padding:25px;}
+      .law-demo-layout {grid-template-columns:1fr;gap:24px;}
+      .law-demo-section {padding:24px 0 30px;}
+    }
+    @media (max-width:510px) {
+      .law-demo-card {padding:20px;border-radius:18px;}
+      .law-demo-intro h2 {font-size:23px;}
+      .law-demo-document {padding:15px;margin:11px;font-size:12.8px;line-height:2.2;}
+      .law-demo-window-head {padding:12px;}
+      .law-demo-chip {font-size:10px;}
+      .law-demo-popup {bottom:70px;right:16px;}
+    }
+    @media (prefers-reduced-motion:reduce) {.law-demo-popup {animation:none;}}
+  </style>
+</head>
+<body>
+  <svg class="sr-only" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9L12 3Z"/><path d="m20 18 .5 1.5L22 20l-1.5.5L20 22l-.5-1.5L18 20l1.5-.5L20 18Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7V5Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13c5 4 13 4 18 0"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-7-7Z"/><path d="M13 2v7h7M8 13h8M8 17h8"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4m0 16h17"/><path d="m7 15 4-5 4 2 5-7"/><path d="M17 5h3v3"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V6c-4-1-7-1-10 1ZM12 7v14"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7 2 13h6L5 7ZM19 7l-3 6h6l-3-6ZM8 21h8"/><path d="M9 3h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c5 6 5 14 0 20M12 2c-5 6-5 14 0 20"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8M12 18v4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="m5 3 14 9-7 1-3 8-4-18Z"/></symbol>
+<symbol id="i-symbol" viewBox="0 0 24 24">
+  <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+</symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="container top-inner">
+      <a class="brand" href="#top" aria-label="서초구 업무용 플랫폼 소개 홈으로">
+        <span class="brand-mark" aria-hidden="true"><span>S</span></span>
+        <span>서초구 업무 플랫폼</span>
+      </a>
+      <nav class="top-nav" aria-label="주 메뉴">
+        <a href="#services">서비스 소개</a>
+        <a href="#guide">이용 안내</a>
+        <a class="nav-pill" href="#services"><span class="dot" aria-hidden="true"></span> 8개 서비스 살펴보기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div>
+          <div class="eyebrow">SEOCHO DIGITAL WORKSPACE</div>
+          <h1 id="hero-title">업무는 더 간편하게,<br><em>행정은 더 스마트하게.</em></h1>
+          <p class="hero-desc">서초구 직원이 활용할 수 있는 다양한 AI·업무 지원 서비스를 한곳에 모았습니다. 필요한 도구를 빠르게 찾고 바로 활용해 보세요.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">서비스 둘러보기 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="#guide">이용 안내 <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+          </div>
+          <div class="hero-stats" aria-label="서비스 현황">
+            <div class="hero-stat"><strong>03</strong><span>AI 서비스</span></div>
+            <div class="hero-stat"><strong>03</strong><span>웹(Saas) 서비스</span></div>
+            <div class="hero-stat"><strong>02</strong><span>로컬 프로그램</span></div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="AI Agent Office 업무 처리 흐름 예시">
+          <div class="workboard">
+            <div class="workboard-top">
+              <div class="workboard-logo"><svg class="icon" style="color:#89e9d1" aria-hidden="true"><use href="#i-spark"/></svg> AI Agent Office</div>
+              <div class="workboard-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <div class="workboard-body">
+              <p class="board-greeting">AI-POWERED WORKFLOW</p>
+              <p class="board-question">자료를 찾고, 분석하고,<br>결과물까지 만들어 보세요.</p>
+              <div class="board-flow">
+                <div class="flow-step"><div class="step-circle"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></div><strong>자료 검색</strong><small>법령 · 통계 · 웹</small></div>
+                <div class="flow-step"><div class="step-circle"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div><strong>정보 분석</strong><small>수집 · 요약 · 가공</small></div>
+                <div class="flow-step"><div class="step-circle"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></div><strong>결과물 생성</strong><small>문서 · 엑셀 · 코드</small></div>
+              </div>
+              <div class="board-bottom"><span><span class="live-dot" aria-hidden="true"></span>AI 업무 지원 플랫폼</span><span>서초구 자체 운영</span></div>
+            </div>
+          </div>
+          <div class="floating-card" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg><div><strong>업무 도구를 한곳에서</strong><span>검색부터 결과물 생성까지</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container notice-wrap">
+      <aside class="notice" aria-label="접속 및 보안 안내">
+        <div class="notice-icon"><svg class="icon" style="width:22px;height:22px" aria-hidden="true"><use href="#i-lock"/></svg></div>
+        <div class="notice-content">
+          <strong>장애 및 오류 대응</strong>
+          <p><b>서비스 이용 중 장애·오류 발견시</b> AI 빅데이터팀 홍성민 주무관(6089)에게 신고 부탁드립니다.</p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="section container" id="services" aria-labelledby="services-title">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">SERVICES</div>
+          <h2 id="services-title">서초구 AI 기반 업무 지원 시스템</h2>
+        </div>
+        <div class="result-count" aria-live="polite"><b id="visibleCount">8</b>개 서비스 표시</div>
+      </div>
+
+      <div class="toolbar" aria-label="서비스 검색 및 분류">
+        <div class="filters" role="group" aria-label="서비스 분야 선택">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">전체 <span class="tiny-count">8</span></button>
+          <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI 업무 지원 <span class="tiny-count">3</span></button>
+          <button class="filter" type="button" data-filter="admin" aria-pressed="false">행정업무 <span class="tiny-count">1</span></button>
+          <button class="filter" type="button" data-filter="data" aria-pressed="false">문서·데이터 <span class="tiny-count">2</span></button>
+          <button class="filter" type="button" data-filter="local" aria-pressed="false">프로그램 <span class="tiny-count">2</span></button>
+        </div>
+        <label class="search-wrap" for="serviceSearch">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="serviceSearch" type="search" placeholder="서비스명 또는 기능 검색" autocomplete="off" aria-label="서비스명 또는 기능 검색">
+        </label>
+      </div>
+
+      <div class="service-grid" id="serviceGrid">
+        <!-- 01: AI Agent Office -->
+        <article class="service-card featured" data-service data-category="ai" data-search="AI Agent Office AI에이전트 오피스 검색 법령 국가통계 KOSIS 공공데이터 한글 엑셀 분석 프로그램 제작 자료 작성 생성">
+          <div class="feature-layout">
+            <div>
+              <div class="card-head">
+                <div class="card-heading">
+                  <span class="card-icon icon-ai"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>
+                  <div><p class="card-index">01 · AI AGENT / 대표 플랫폼</p><h3 class="card-title">AI Agent Office</h3></div>
+                </div>
+                <span class="status status-active">운영 중</span>
+              </div>
+              <p class="card-desc"><b>웹 채팅 UI 기반 범용 AI Agent 업무 플랫폼</b>
+<br>AI Agent가 실시간 웹·법령·국가통계·공공데이터 자료 검색과 분석을 수행하고, 한글 문서·엑셀 등 실제 업무 결과물(파일) 생성까지 지원하는 범용 AI 업무 보조 플랫폼입니다.</p>
+              <div class="tag-list" aria-label="주요 기능">
+                <span class="tag">실시간 웹 검색</span><span class="tag">법령·KOSIS 조회</span><span class="tag">공공데이터</span><span class="tag">한글·엑셀 요약·작성·수정</span><span class="tag">프로그래밍</span><span class="tag">업무 자동화</span>
+
+
+              </div>
+              <div class="card-detail"><strong>참고사항</strong> · 구청에서 직접 운영하는 AI 서비스(LLM)에서 처리되어, 개인정보 및 비공개 정보를 처리 할 수 있습니다.</div>
+              <div class="mini-meta"><span><b>접속 경로</b> 새올 > 업무지원(탭) > AI Agent Office</span></div>
+              <div class="card-actions">
+                <a class="link-main" href="https://irize87.github.io/AIagentoffice/" target="_blank" rel="noopener noreferrer">데모 페이지 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="link-secondary" href="https://youtu.be/pSlCGM3tRdU?si=wEXAJuDPxZ27No_y" target="_blank" rel="noopener noreferrer">시연 영상 <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a>
+              </div>
+            </div>
+            <div class="feature-graphic" aria-label="AI Agent 업무 과정">
+              <div class="graphic-label">ONE WORKSPACE · MULTIPLE TASKS</div>
+              <div class="graphic-rail"><span class="rail-no">01</span><div class="rail-body"><strong>찾기</strong><small>실시간 웹·법령·국가통계·공공데이터</small></div><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div>
+              <div class="graphic-rail"><span class="rail-no">02</span><div class="rail-body"><strong>분석하기</strong><small>자료 취합 · 비교 · 요약 · 데이터 가공</small></div><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div>
+              <div class="graphic-rail"><span class="rail-no">03</span><div class="rail-body"><strong>만들기</strong><small>한글 · 엑셀 결과물 · 프로그램 제작</small></div><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
+              <div class="graphic-foot">검색부터 생성까지, 하나의 플랫폼</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02: Urban AI -->
+        <article class="service-card featured works" data-service data-category="ai" data-search="Urban AI 어반 AI 서초구 AI 도시 관리 시스템 디지털 트윈 공간정보 Vworld 도시계획 건축 토목 지적 시뮬레이션">
+          <div class="feature-layout">
+            <div>
+              <div class="card-head">
+                <div class="card-heading">
+                  <span class="card-icon icon-ai"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>
+                  <div><p class="card-index">02 · DIGITAL TWIN / URBAN AI</p><h3 class="card-title">Urban AI : 서초구 AI 도시 관리 시스템</h3></div>
+                </div>
+                <span class="status status-active">운영 중</span>
+              </div>
+              <p class="card-desc"><b>공간정보와 AI를 결합한 도시 인프라 관리 플랫폼</b><br>Vworld의 공간정보 데이터와 공공데이터를 결합하여 서초구 3D 디지털 트윈을 도시계획·건축·토목·지적 등 도시 인프라 관련 행정에 적합하도록 구성하고 AI를 활용한 공간 탐색 및 시뮬레이션을 지원합니다.</p>
+              <div class="tag-list" aria-label="주요 기능">
+                <span class="tag">도시 인프라 관리</span><span class="tag">디지털 트윈</span><span class="tag">3D 공간정보</span><span class="tag">AI 공간 탐색</span><span class="tag">시뮬레이션</span>
+              </div>
+              <div class="card-actions">
+                <a class="link-main ts-urbanai-link" href="https://dmz-server.tail267c71.ts.net:8443/" target="_blank" rel="noopener noreferrer" hidden>서비스 접속하기 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="link-secondary" href="https://youtu.be/0VUXQ1DzsB8" target="_blank" rel="noopener noreferrer">소개 영상 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </div>
+            <div class="feature-graphic" aria-label="Urban AI 주요 활용 방식">
+              <div class="graphic-label">SPATIAL DATA · DIGITAL TWIN · AI</div>
+              <div class="graphic-rail"><span class="rail-no">01</span><div class="rail-body"><strong>공간정보 결합</strong><small>Vworld · 공공데이터</small></div><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div>
+              <div class="graphic-rail"><span class="rail-no">02</span><div class="rail-body"><strong>도시 인프라 살펴보기</strong><small>도시계획 · 건축 · 토목 · 지적</small></div><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div>
+              <div class="graphic-rail"><span class="rail-no">03</span><div class="rail-body"><strong>AI 공간 탐색</strong><small>디지털 트윈 · 시뮬레이션</small></div><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
+              <div class="graphic-foot">도시 데이터를 연결해 행정을 더 입체적으로</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03: 행정업무 플랫폼 -->
+        <article class="service-card" data-service data-category="admin" data-search="서초구 업무 지원 시스템 공문 사무관리비 업무추진비 출장비 정산 법인카드 사용내역 공개 행정 AX 업무 자동화">
+          <div class="card-head"><div class="card-heading"><span class="card-icon icon-admin"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span><div><p class="card-index">03 · ADMINISTRATION</p><h3 class="card-title">서초구 업무 지원 시스템</h3></div></div><span class="status status-active">운영 중</span></div>
+          <p class="card-desc">반복 업무를 빠르게 처리할 수 있도록 공문 초안과 자료 작성을 지원합니다.</p>
+          <div class="tag-list"><span class="tag">사무관리비·업무추진비 공문 초안</span><span class="tag">출장비 정산</span><span class="tag">법인카드 사용내역 공개</span></div>
+          <div class="card-detail"><strong>기대 절감 시간</strong> · 출장비 정산 약 40분, 법인카드 사용내역 공개 약 30분 단축.</div>
+          <div class="mini-meta"><span><b>접속 경로</b> 새올 > 업무지원(탭) > 서초 빅데이터 플랫폼 > 업무 도구 > AI 업무 지원 시스템</span></div>
+          <div class="card-actions"><a class="link-secondary" href="https://youtu.be/xv0jEJQrnfU" target="_blank" rel="noopener noreferrer">공문 작성 자동화 시연 <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a><a class="link-secondary" href="https://youtu.be/5rmQt4ddOKw" target="_blank" rel="noopener noreferrer">서무 업무 자동화 시연 <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+        </article>
+
+        <!-- 04: PDF -->
+        <article class="service-card" data-service data-category="data" data-search="PDF 도구 파일 병합 분할 압축 회전 변환 이미지 한글 PDF 드래그 앤 드롭 문서">
+          <div class="card-head"><div class="card-heading"><span class="card-icon icon-file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><div><p class="card-index">04 · DOCUMENT TOOL</p><h3 class="card-title">PDF 도구</h3></div></div><span class="status status-active">운영 중</span></div>
+          <p class="card-desc">파일을 드래그 앤 드롭하는 간단한 방식으로 다양한 PDF 편집·변환 작업을 수행합니다.</p>
+          <div class="tag-list"><span class="tag">PDF 병합</span><span class="tag">PDF 분할</span><span class="tag">PDF 압축</span><span class="tag">PDF 회전</span><span class="tag">이미지·한글 → PDF 변환</span></div>
+          <div class="card-detail"><strong>보안</strong> · 행정망 내부에서 파일 작업을 100% 처리하여 외부 자료 유출을 방지하도록 설계되었습니다.</div>
+          <div class="mini-meta"><span><b>접속 경로</b> 새올 > 업무지원(탭) > 서초 빅데이터 플랫폼 > 업무 도구 >PDF 도구</span></div>
+          <div class="card-actions"></div>
+        </article>
+
+        <!-- 05: 시각화 -->
+        <article class="service-card" data-service data-category="data" data-search="시각화 도구 차트 그래프 지도 워드클라우드 트리맵 레이더 타임라인 산점도 선형 막대 원형 엑셀 갤러리 21개">
+          <div class="card-head"><div class="card-heading"><span class="card-icon icon-chart"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><div><p class="card-index">05 · DATA VISUALIZATION</p><h3 class="card-title">시각화 도구</h3></div></div><span class="status status-active">운영 중</span></div>
+          <p class="card-desc">엑셀 업로드 또는 직접 입력한 데이터를 시각화해 보고서·발표자료 등에 활용할 수 있습니다.</p>
+          <div class="tag-list"><span class="tag">시각화 서비스</span>
+<span class="tag">차트·그래프 디자인 수정</span>
+<span class="tag">각종 차트 예시(갤러리)</span></div>
+          <div class="card-detail"><strong>지원 예시</strong> · 선형·막대·원형 그래프, 트리맵, 산점도, 레이더 차트, 타임라인, 워드클라우드, 지도 등.</div>
+          <div class="mini-meta"><span><b>접속 경로</b> 새올 > 업무지원(탭) > 서초 빅데이터 플랫폼 > 업무 도구 > 시각화 도구</span></div>
+          <div class="card-actions"><a class="link-main" href="https://vts.seocho.go.kr" target="_blank" rel="noopener noreferrer">서비스 바로가기 <span aria-hidden="true">↗</span></a><a class="link-secondary" href="https://youtu.be/lZly16Eou30?si=clBPYmJeAyB1RqhW" target="_blank" rel="noopener noreferrer">생성 시연 <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a><a class="link-secondary" href="https://youtu.be/ATuh7xSUmv4?si=_6RMpWeg3W8FbTMB" target="_blank" rel="noopener noreferrer">갤러리 시연 <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+        </article>
+
+        <!-- 06: 업무 지식 비서 -->
+        <article class="service-card" data-service data-category="ai" data-search="행정업무 지식 비서 AI 챗봇 법령 편람 주민등록 회계 지출 가족관계 기초노령연금 기록물 정보공개 규정 업무지식">
+          <div class="card-head"><div class="card-heading"><span class="card-icon icon-knowledge"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><div><p class="card-index">06 · KNOWLEDGE ASSISTANT</p><h3 class="card-title">행정업무 지식 비서</h3></div></div><span class="status status-active">운영 중</span></div>
+          <p class="card-desc">법령과 업무 편람 등 지식자료 기반으로 행정업무와 규정을 안내하는 AI 챗봇입니다.</p>
+          <div class="tag-list"><span class="tag">주민등록</span><span class="tag">회계·지출</span><span class="tag">가족관계</span><span class="tag">기초노령연금</span><span class="tag">기록물</span><span class="tag">정보공개</span></div>
+          <div class="card-detail"><strong>지식정보</strong> · 각종 법령 및 업무 편람의 변경 또는 추가 학습은 AI빅데이터팀으로 문의해주세요.</div>
+          <div class="mini-meta"><span><b>접속 경로</b> 새올 > 업무지원(탭) > 서초 빅데이터 플랫폼 > 업무 도구 > AI 업무비서</span></div>
+          <div class="card-actions"></div>
+        </article>
+
+        <!-- 07: 즉시로 -->
+        <article class="service-card" data-service data-category="local" data-search="즉시로 ImmediatelyLaw 법령 조문 복사 Ctrl C 원문 하단 팝업 마이크로소프트 스토어 프로그램 로컬 전국 법률 검색">
+          <div class="card-head"><div class="card-heading"><span class="card-icon icon-law"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span><div><p class="card-index">07 · DESKTOP PROGRAM</p><h3 class="card-title">즉시로 <span style="font-size:12px;color:#8493a0;font-weight:700">ImmediatelyLaw</span></h3></div></div><span class="status status-public">누구나 이용</span></div>
+          <p class="card-desc">문서나 웹에서 법령명과 조문을 선택해 복사(Ctrl+C)하면 화면 오른쪽 하단에서 해당 법령 조문의 원문을 바로 확인할 수 있는 설치형 프로그램입니다.</p>
+          <div class="tag-list"><span class="tag">복사만으로 조문 확인</span><span class="tag">별도 검색 최소화</span><span class="tag">PC 설치형</span><span class="tag">Microsoft Store 등재</span></div>
+          <div class="card-detail"><strong>활용 예시</strong> · ‘헌법 제1조’를 선택해 복사하면 해당 조문 내용이 화면에 표시됩니다. 서초구가 자체 개발했으며 서울시 등 전국에서도 이용 중인 프로그램입니다.</div>
+          <div class="card-actions"><a class="link-main" href="https://immediatelylaw.kro.kr/" target="_blank" rel="noopener noreferrer">홈페이지 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link-secondary" href="https://youtu.be/rZUceBYTzhg?si=8ygW1FwOgQ914oOv" target="_blank" rel="noopener noreferrer">소개 영상 1 <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a><a class="link-secondary" href="https://youtu.be/1E9njz1tTa8?si=4DWxFfcMUn4QIe_8" target="_blank" rel="noopener noreferrer">소개 영상 2 <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+        </article>
+        <!-- 08: 특수기호 입력 도우미 -->
+        <article class="service-card" data-service data-category="local" data-search="특수기호 입력 도우미">
+          <div class="card-head"><div class="card-heading"><span class="card-icon icon-excel"><svg class="icon" aria-hidden="true"><use href="#i-symbol"/></svg></span><div><p class="card-index">08 · DESKTOP PROGRAM</p><h3 class="card-title">특수기호 입력 도우미</h3></div></div><span class="status status-public">누구나 이용</span></div>
+          <p class="card-desc">구조 · 괄호 · 번호 · 지시 · 구분 · 수학 · 단위 등 종류별 특수기호를 선택하면 클립보드에 저장됩니다. 붙여넣기(Ctrl+V)를 통해 편하게 특수기호를 입력할 수 있습니다.</p>
+          <div class="tag-list"><span class="tag">클릭으로 특수기호 복사</span><span class="tag">무설치 프로그램</span></div>
+          <div class="card-detail"><strong>활용 예시</strong> · 문장 구조, 각종 형태의 괄호, 번호, 지시, 구분자, 수학 기호, 단위 기호 등 다양한 특수문자를 선택하고 붙여넣기(Ctrl + V)로 편리하게 입력 할 수 있습니다.</div>
+          <div class="card-actions"></div>
+        </article>
+      </div>
+      <div class="empty" id="emptyState" aria-live="polite">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <strong>일치하는 서비스가 없습니다.</strong>
+        <p>검색어를 바꾸거나 전체 분야를 다시 선택해 주세요.</p>
+        <button id="resetSearch" type="button">검색 초기화</button>
+      </div>
+    </section>
+
+
+    <!-- 즉시로 작동 방식 인터랙티브 체험: 간소화된 라이트 테마 -->
+    <section id="law-demo" class="law-demo-section container" aria-labelledby="law-demo-title">
+      <div class="law-demo-card">
+        <div class="law-demo-layout">
+          <div class="law-demo-intro">
+            <span class="law-demo-kicker"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg> INTERACTIVE DEMO</span>
+            <h2 id="law-demo-title">‘즉시로’ 작동 방식<br>인터랙티브 체험</h2>
+            <p>문서에서 법령명과 조문을 복사하면 화면 한쪽에 해당 조문이 나타납니다. 설치 없이 작동 방식을 미리 체험해 보세요.</p>
+            <div class="law-demo-steps" aria-label="체험 순서">
+              <div class="law-demo-step"><span>01</span> 오른쪽 문서에서 법령 문구를 클릭</div>
+              <div class="law-demo-step"><span>02</span> 또는 문구를 드래그하고 Ctrl+C</div>
+              <div class="law-demo-step"><span>03</span> 오른쪽 아래 조문 팝업 확인</div>
+            </div>
+            <a class="law-demo-link" href="https://immediatelylaw.kro.kr/" target="_blank" rel="noopener noreferrer">즉시로 홈페이지 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="law-demo-window">
+            <div class="law-demo-window-head">
+              <div class="law-demo-file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> 행정공문_검토문서.hwp</div>
+              <span class="law-demo-chip">체험용 가상 문서</span>
+            </div>
+            <div id="lawDemoDocument" class="law-demo-document" aria-label="법령 문구를 클릭하거나 선택 후 복사해 체험하는 문서">
+              <p class="law-demo-document-title">사업 추진 관련 근거 법령 검토</p>
+              본 사업은 <span class="law-demo-term" role="button" tabindex="0" data-law-term="헌법 제1조">헌법 제1조</span>의 국민주권 원리와 <span class="law-demo-term" role="button" tabindex="0" data-law-term="지방자치법 제1조">지방자치법 제1조</span>에 의거하여 추진하며, 수집된 주민 데이터는 <span class="law-demo-term" role="button" tabindex="0" data-law-term="개인정보 보호법 제15조">개인정보 보호법 제15조</span> 및 <span class="law-demo-term" role="button" tabindex="0" data-law-term="정보공개법 제9조">정보공개법 제9조</span>에 따라 안전하게 관리합니다.
+            </div>
+            <div class="law-demo-foot">초록색 법령명 <strong>클릭</strong> 또는 <strong>드래그 후 <kbd>Ctrl+C</kbd></strong> · 예시 조문만 표시됩니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide" class="how-section container" aria-labelledby="guide-title">
+      <div class="how-panel">
+        <div>
+          <span class="how-label">HOW TO USE</span>
+          <h2 id="guide-title">업무 상황에 맞게<br>선택해서 사용하세요.</h2>
+          <p>서비스별 접근 환경과 운영 상태를 먼저 확인하면 더 빠르게 활용할 수 있습니다.</p>
+        </div>
+        <div class="how-items">
+          <div class="how-item"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg><strong>행정망 웹 서비스</strong><span>내부망 PC에서 해당 서비스의 ‘접속’ 버튼 이용</span></div>
+          <div class="how-item"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg><strong>설치형 프로그램</strong><span>‘즉시로’ 홈페이지에서 설치 안내 확인</span></div>
+          <div class="how-item"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><strong>사용 방법 확인</strong><span>서비스 카드의 시연·소개 영상으로 주요 기능 확인</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>서초구 업무용 플랫폼 & 프로그램</strong><p>서초구 업무 지원 서비스 소개 | 2026년 11월 제공 정보 기준<br>실제 이용 가능 여부와 보안 정책은 각 서비스 운영 안내를 따릅니다.</p></div>
+      <a href="#top">맨 위로 이동 ↑</a>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="페이지 맨 위로 이동"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+
+
+  <!-- 즉시로 체험용 알림창: 실제 법령 API 조회가 아닌 예시 데이터 -->
+  <aside id="lawDemoPopup" class="law-demo-popup" role="dialog" aria-modal="false" aria-labelledby="lawDemoPopupTitle" aria-live="polite" hidden>
+    <div class="law-demo-popup-header">
+      <svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
+      즉시로 · 법령 원문 미리보기
+      <button id="lawDemoClose" class="law-demo-popup-close" type="button" aria-label="체험 팝업 닫기">×</button>
+    </div>
+    <div class="law-demo-popup-content">
+      <p id="lawDemoQuery" class="law-demo-popup-eyebrow"></p>
+      <h3 id="lawDemoPopupTitle" class="law-demo-popup-title"></h3>
+      <div id="lawDemoClauses" class="law-demo-popup-clause"></div>
+      <p class="law-demo-popup-note">화면은 작동 방식 체험용입니다. 실제 최신 조문은 즉시로 프로그램에서 확인하세요.</p>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      'use strict';
+      const cards = Array.from(document.querySelectorAll('[data-service]'));
+      const filters = Array.from(document.querySelectorAll('[data-filter]'));
+      const search = document.getElementById('serviceSearch');
+      const count = document.getElementById('visibleCount');
+      const empty = document.getElementById('emptyState');
+      const reset = document.getElementById('resetSearch');
+      const back = document.getElementById('backTop');
+      let currentFilter = 'all';
+
+      function normalize(text) { return String(text || '').toLocaleLowerCase('ko-KR').replace(/\s+/g, ' ').trim(); }
+      function update() {
+        const term = normalize(search.value);
+        let visible = 0;
+        cards.forEach(function (card) {
+          const categoryMatches = currentFilter === 'all' || card.dataset.category === currentFilter;
+          const searchable = normalize((card.dataset.search || '') + ' ' + card.textContent);
+          const searchMatches = !term || searchable.includes(term);
+          card.hidden = !(categoryMatches && searchMatches);
+          if (!card.hidden) visible++;
+        });
+        count.textContent = visible;
+        empty.classList.toggle('show', visible === 0);
+      }
+      filters.forEach(function (button) {
+        button.addEventListener('click', function () {
+          currentFilter = button.dataset.filter;
+          filters.forEach(function (other) { other.setAttribute('aria-pressed', String(other === button)); });
+          update();
+        });
+      });
+      search.addEventListener('input', update);
+      reset.addEventListener('click', function () {
+        search.value = '';
+        currentFilter = 'all';
+        filters.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.filter === 'all')); });
+        update();
+        search.focus();
+      });
+      function onScroll() { back.classList.toggle('visible', window.scrollY > 500); }
+      back.addEventListener('click', function () { window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); });
+      window.addEventListener('scroll', onScroll, {passive:true});
+      onScroll();
+      update();
+    }());
+  </script>
+
+  <script>
+    /* 즉시로 라이트 체험: 다른 서비스의 필터/검색 이벤트와 독립 동작 */
+    (function () {
+      'use strict';
+      const examples = {
+        '헌법 제1조': {
+          title: '대한민국헌법 제1조',
+          clauses: [
+            '①대한민국은 민주공화국이다.',
+            '②대한민국의 주권은 국민에게 있고, 모든 권력은 국민으로부터 나온다.'
+          ]
+        },
+        '지방자치법 제1조': {
+          title: '지방자치법 제1조(목적)',
+          clauses: ['이 법은 지방자치단체의 종류와 조직 및 운영에 관한 사항을 정하고, 국가와 지방자치단체의 기본적 관계를 정함으로써 지방자치행정을 민주적이고 능률적으로 수행하고, 지방을 균형있게 발전시키며, 대한민국을 민주적으로 발전시키려는 것을 목적으로 한다.']
+        },
+        '개인정보 보호법 제15조': {
+          title: '개인정보 보호법 제15조(개인정보의 수집·이용)',
+          clauses: [
+            '① 개인정보처리자는 다음 각 호의 어느 하나에 해당하는 경우에는 개인정보를 수집할 수 있으며 그 수집 목적의 범위에서 이용할 수 있다.',
+            '1. 정보주체의 동의를 받은 경우 / 2. 법률에 특별한 규정이 있거나 법령상 의무를 준수하기 위하여 불가피한 경우 / 3. 공공기관이 법령 등에서 정하는 소관 업무의 수행을 위하여 불가피한 경우'
+          ]
+        },
+        '정보공개법 제9조': {
+          title: '공공기관의 정보공개에 관한 법률 제9조(비공개 대상 정보)',
+          clauses: [
+            '① 공공기관이 보유·관리하는 정보는 공개 대상이 된다. 다만, 다음 각 호의 어느 하나에 해당하는 정보는 공개하지 아니할 수 있다.',
+            '1. 다른 법률 또는 법률에서 위임한 명령에 따라 비밀이나 비공개 사항으로 규정된 정보 ... 6. 해당 정보에 포함되어 있는 성명·주민등록번호 등 개인에 관한 사항으로서 공개될 경우 사생활의 비밀 또는 자유를 침해할 우려가 있다고 인정되는 정보'
+          ]
+        }
+      };
+      const documentArea = document.getElementById('lawDemoDocument');
+      const popup = document.getElementById('lawDemoPopup');
+      const closeButton = document.getElementById('lawDemoClose');
+      let dismissTimer;
+      function closePopup() {
+        popup.hidden = true;
+        clearTimeout(dismissTimer);
+      }
+      function showPopup(key) {
+        if (!Object.prototype.hasOwnProperty.call(examples, key)) return;
+        const item = examples[key];
+        document.getElementById('lawDemoQuery').textContent = '선택한 법령 · ' + key;
+        document.getElementById('lawDemoPopupTitle').textContent = item.title;
+        const clauses = document.getElementById('lawDemoClauses');
+        clauses.replaceChildren();
+        item.clauses.forEach(function (clause) {
+          const paragraph = document.createElement('p');
+          paragraph.textContent = clause;
+          clauses.appendChild(paragraph);
+        });
+        popup.hidden = false;
+        clearTimeout(dismissTimer);
+        dismissTimer = setTimeout(closePopup, 15000);
+      }
+      documentArea.addEventListener('click', function (event) {
+        const term = event.target.closest('[data-law-term]');
+        if (term && !window.getSelection().toString().trim()) showPopup(term.dataset.lawTerm);
+      });
+      documentArea.addEventListener('keydown', function (event) {
+        const term = event.target.closest('[data-law-term]');
+        if (term && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          showPopup(term.dataset.lawTerm);
+        }
+      });
+      document.addEventListener('copy', function () {
+        const selection = window.getSelection();
+        if (!selection || selection.isCollapsed || !documentArea.contains(selection.anchorNode) || !documentArea.contains(selection.focusNode)) return;
+        const chosen = selection.toString().replace(/\s+/g, ' ').trim();
+        const match = Object.keys(examples).find(function (key) { return chosen.includes(key); });
+        if (match) showPopup(match);
+      });
+      closeButton.addEventListener('click', closePopup);
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !popup.hidden) closePopup();
+      });
+    }());
+  </script>
+  
+</body>
+</html>

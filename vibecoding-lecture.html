@@ -1,0 +1,2487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%232563eb'/%3E%3Ctext x='18' y='23' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='800' font-size='14'%3EAX%3C/text%3E%3C/svg%3E">
+<title>AI 시대, 비전공자의 개발법 — 바이브코딩 이론 강의</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-stage: #111827;
+      --bg-slide: #ffffff;
+      --bg-soft: #f8fafc;
+      --bg-muted: #f1f5f9;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-light: #94a3b8;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-stage);
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Presentation Stage */
+    #stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    }
+
+    /* 16:9 Fixed Logical Viewport scaled smoothly via JS */
+    #deck-frame {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: var(--bg-slide);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+      border-radius: 6px;
+      transform-origin: center center;
+    }
+
+    /* Horizontal Slide Track */
+    #track {
+      display: flex;
+      width: calc(1280px * 19);
+      height: 720px;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* Individual Slide */
+    .slide {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      flex-shrink: 0;
+      background: var(--bg-slide);
+      padding: 46px 72px 54px 72px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .slide.bg-soft {
+      background: var(--bg-soft);
+    }
+
+    .slide.cover {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 60%, #eff6ff 100%);
+      padding: 68px 80px;
+      justify-content: space-between;
+    }
+
+    .slide.closing {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #172554 100%);
+      color: #ffffff;
+      padding: 64px 80px;
+      justify-content: space-between;
+    }
+
+    /* Slide Header */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 22px;
+      flex-shrink: 0;
+    }
+
+    .part-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .part-badge.p2 {
+      color: #0369a1;
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+
+    .part-badge.p3 {
+      color: #4338ca;
+      background: #eef2ff;
+      border-color: #c7d2fe;
+    }
+
+    .slide-title {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .slide-sub {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text-sub);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+
+    .slide-num-badge {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-light);
+      font-variant-numeric: tabular-nums;
+      padding-top: 4px;
+    }
+
+    /* Main Content Area */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    /* Footer Callout Strip */
+    .key-quote {
+      margin-top: 16px;
+      padding: 13px 22px;
+      background: var(--bg-soft);
+      border-left: 5px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .key-quote.danger {
+      background: var(--red-soft);
+      border-left-color: var(--red);
+      color: #991b1b;
+    }
+
+    .key-quote.success {
+      background: var(--green-soft);
+      border-left-color: var(--green);
+      color: #065f46;
+    }
+
+    /* Utility Layout Classes */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card.soft {
+      background: var(--bg-soft);
+    }
+
+    .card.accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .card.danger {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+    }
+
+    .card.success {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+
+    .big-num {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Slide-specific refinements */
+    /* Cover */
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .org-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      background: #ffffff;
+      border: 1.5px solid var(--accent-border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.08);
+    }
+
+    .cover-center {
+      margin: auto 0;
+    }
+
+    .cover-title {
+      font-size: 66px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    .cover-title span {
+      color: var(--accent);
+    }
+
+    .cover-desc {
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--text-sub);
+      line-height: 1.5;
+      max-width: 820px;
+    }
+
+    .cover-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1.5px solid var(--border);
+      padding-top: 26px;
+    }
+
+    .speaker-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .speaker-meta {
+      font-size: 15px;
+      color: var(--text-sub);
+      margin-top: 5px;
+    }
+
+    .agenda-strip {
+      display: flex;
+      gap: 14px;
+    }
+
+    .agenda-chip {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      min-width: 175px;
+    }
+
+    .agenda-chip .ch-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .agenda-chip .ch-txt {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Comparison Table */
+    .comp-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .comp-table th, .comp-table td {
+      padding: 20px 26px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .comp-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .comp-table th {
+      background: var(--bg-soft);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .comp-table th.web-col {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .deployment-comparison th.exe-col {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .deployment-comparison th:first-child,
+    .comp-table.deployment-comparison td.crit {
+      background: #f1f5f9;
+      text-align: center;
+    }
+
+    .comp-table td.crit {
+      font-weight: 800;
+      color: var(--text-main);
+      background: #fcfcfd;
+      width: 22%;
+    }
+
+    .comp-table td.web-cell {
+      background: #f8fbff;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .comp-table td.cost-cell {
+      background: #f0fdf4;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .comp-table.deployment-comparison tbody td {
+      padding-block: 9px;
+    }
+
+    @keyframes efficiency-draw { to { stroke-dashoffset: 0; } }
+    @keyframes efficiency-reveal { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes roi-point { 0% { opacity: 0; transform: scale(.6); } 55% { opacity: 1; transform: scale(1.55); } 100% { opacity: 1; transform: scale(1); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .active .efficiency-curve.build-play { stroke-dasharray: 1; stroke-dashoffset: 1; animation: efficiency-draw var(--draw-time) ease-out forwards; }
+      .active .efficiency-marker.build-play { opacity: 0; animation: efficiency-reveal .22s ease-out var(--point-delay) forwards; }
+      .active .roi-dot.build-play { opacity: 0; transform-box: fill-box; transform-origin: center; animation: roi-point .30s ease-out var(--point-delay) forwards; }
+      .active .roi-area.build-play { opacity: 0; animation: efficiency-reveal .4s ease-out .65s forwards; }
+    }
+    @keyframes coverage-fill { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
+    .slide[data-coverage-intro].active .slide-header,
+    .slide[data-coverage-intro].active .slide-header *,
+    .slide[data-coverage-intro].active .slide-body,
+    .slide[data-coverage-intro].active .slide-body *,
+    .slide[data-coverage-intro].active .key-quote {
+      animation:none; transition:none; opacity:1; transform:none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .slide[data-coverage-intro].active .coverage-fill {
+        animation:coverage-fill var(--fill-duration) ease-out var(--fill-delay) both;
+      }
+    }
+    .slide .build-hidden { visibility:hidden; }
+    @media (prefers-reduced-motion: no-preference) {
+      .slide.active [data-feature-build].build-play,
+      .slide.active [data-instant-law-build].build-play,
+      .slide.active [data-roi-cards] > .build-play,
+      .slide.active [data-efficiency-cards] > .build-play,
+      .slide.active [data-convenience-flow] > .build-play,
+      .slide.active [data-sequential-flow] > .build-play { animation:itemFadeUp .4s ease-out both; }
+    }
+    .slide.active .build-done, .slide.active .build-hidden { animation:none!important; }
+    .slide[data-static-slide], .slide[data-static-slide] * { animation:none!important; transition:none!important; }
+    @media (prefers-reduced-motion: no-preference) {
+      .slide.active [data-review-step] { animation: review-reveal .4s ease-out var(--review-delay) both; }
+      .slide.active path[data-review-step] { stroke-dasharray:1; stroke-dashoffset:1; animation: efficiency-draw .48s ease-out var(--review-delay) both; }
+    }
+    @keyframes review-reveal { from { opacity:0; } to { opacity:1; } }
+    [data-loop-signal] { opacity:0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .slide.active [data-feedback-loop] > * { animation: loop-enter .52s ease-out calc(.25s + var(--step) * .3s) both; }
+      .slide.active [data-feedback-loop] > :first-child { --step:0; }
+      .slide.active [data-feedback-loop] > :nth-child(2) { --step:1; }
+      .slide.active [data-feedback-loop] > :nth-child(3) { --step:2; --pulse:1.35s; }
+      .slide.active [data-feedback-loop] > :nth-child(4) { --step:3; }
+      .slide.active [data-feedback-loop] > :nth-child(5) { --step:4; --pulse:2s; }
+      .slide.active [data-feedback-loop] > :nth-child(6) { --step:5; }
+      .slide.active [data-feedback-loop] > :nth-child(7) { --step:6; --pulse:2.65s; }
+      .slide.active [data-feedback-loop] > :nth-child(8) { --step:7; }
+      .slide.active [data-feedback-loop] > :nth-child(9) { --step:8; --pulse:3.3s; }
+      .slide.active [data-feedback-loop] > .card:not(:first-child) {
+        animation: loop-enter .52s ease-out calc(.25s + var(--step) * .3s) both,
+                   loop-pulse 4.2s ease-in-out calc(3.72s + var(--pulse)) infinite;
+      }
+      .slide.active [data-loop-return] { animation:review-reveal .42s ease-out 3.15s both; }
+      .slide.active [data-loop-signal] { animation:loop-travel 4.2s linear 3.72s infinite; }
+    }
+    @keyframes loop-enter {
+      0% { opacity:0; transform:scale(.97); }
+      65% { opacity:1; transform:scale(1.045); }
+      100% { opacity:1; transform:scale(1); }
+    }
+    @keyframes loop-pulse { 0%, 18%, 100% { transform:scale(1); } 8% { transform:scale(1.045); } }
+    @keyframes loop-travel {
+      0% { opacity:0; stroke-dashoffset:.08; }
+      5% { opacity:1; }
+      30% { opacity:1; }
+      34%, 100% { opacity:0; stroke-dashoffset:-1; }
+    }
+
+    /* Keycap styling */
+    .keycap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 2px solid #cbd5e1;
+      border-bottom-width: 5px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Mockup Window */
+    .mockup-win {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mockup-bar {
+      height: 34px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 7px;
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.r { background: #f87171; }
+    .dot.y { background: #fbbf24; }
+    .dot.g { background: #34d399; }
+
+    .mockup-title {
+      margin-left: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    /* Top Progress Bar inside Deck */
+    #progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: var(--accent);
+      width: 5.26%;
+      transition: width 0.35s ease;
+      z-index: 40;
+    }
+
+    /* Subtle Persistent Slide Footer Indicator */
+    .deck-footer-brand {
+      position: absolute;
+      bottom: 18px;
+      left: 72px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    /* Floating Controls HUD */
+    #controls {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: #f8fafc;
+      z-index: 100;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.25s ease;
+    }
+
+    #controls:hover {
+      opacity: 1 !important;
+    }
+
+    .ctrl-btn {
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      cursor: pointer;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .ctrl-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.18);
+      margin: 0 4px;
+    }
+
+    #slide-counter {
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      min-width: 58px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    #part-indicator {
+      font-size: 12px;
+      font-weight: 600;
+      color: #93c5fd;
+      padding: 0 8px;
+      white-space: nowrap;
+    }
+
+    /* Print Support (1 slide per page) */
+    @media print {
+      @page { size: 1280px 720px; margin: 0; }
+      html, body { overflow: visible; height: auto; background: #fff; }
+      #controls, #progress-bar { display: none !important; }
+      #stage { position: static; display: block; background: none; }
+      #deck-frame { width: 1280px; height: auto; overflow: visible; transform: none !important; box-shadow: none; }
+      #track { display: block; width: 1280px; height: auto; transform: none !important; }
+      .slide { page-break-after: always; break-after: page; }
+    }
+
+    /* ================================================================
+       VISUAL POLISH & PRESENTATION ANIMATIONS
+       ================================================================ */
+    
+    /* Top Progress Bar Shimmer & Glow */
+    #progress-bar {
+      background: linear-gradient(90deg, #2563eb, #38bdf8 50%, #2563eb) !important;
+      background-size: 200% 100% !important;
+      animation: barShimmer 2.5s linear infinite !important;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+    }
+    @keyframes barShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Ambient pulse for badges and status dots */
+    .org-pill {
+      animation: pillBreathe 3s ease-in-out infinite;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .org-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.2);
+    }
+    @keyframes pillBreathe {
+      0%, 100% { box-shadow: 0 2px 10px rgba(37, 99, 235, 0.08); }
+      50% { box-shadow: 0 4px 18px rgba(37, 99, 235, 0.22); }
+    }
+
+    .dot.g {
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 rgba(52, 211, 153, 0); }
+      50% { opacity: 0.85; transform: scale(1.15); box-shadow: 0 0 8px rgba(52, 211, 153, 0.6); }
+    }
+
+    /* Interactive Card Transitions & Hover Lift */
+    .card {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease !important;
+    }
+    .card:hover {
+      box-shadow: 0 16px 36px -4px rgba(15, 23, 42, 0.11), 0 6px 12px -2px rgba(15, 23, 42, 0.04) !important;
+    }
+    .card:not([data-preserve-card-color], [data-preserve-card-color] .card):hover {
+      transform: translateY(-4px) !important;
+      border-color: #cbd5e1 !important;
+    }
+    .card:is([data-preserve-card-color], [data-preserve-card-color] .card) {
+      transition: translate .28s cubic-bezier(.16, 1, .3, 1), box-shadow .28s ease !important;
+    }
+    .card:is([data-preserve-card-color], [data-preserve-card-color] .card):hover { translate: 0 -4px; }
+    .card.accent:not([data-preserve-card-color], [data-preserve-card-color] .card):hover {
+      border-color: var(--accent) !important;
+      box-shadow: 0 16px 36px -4px rgba(37, 99, 235, 0.18) !important;
+    }
+    .card.danger:not([data-preserve-card-color], [data-preserve-card-color] .card):hover {
+      border-color: var(--red) !important;
+      box-shadow: 0 16px 36px -4px rgba(220, 38, 38, 0.15) !important;
+    }
+    .card.success:not([data-preserve-card-color], [data-preserve-card-color] .card):hover {
+      border-color: var(--green) !important;
+      box-shadow: 0 16px 36px -4px rgba(5, 150, 105, 0.15) !important;
+    }
+
+    /* Agenda Chip hover */
+    .agenda-chip {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease !important;
+    }
+    .agenda-chip:hover {
+      transform: translateY(-3px) !important;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.14) !important;
+      border-color: var(--accent-border) !important;
+    }
+
+    /* Keycap interactive tactile feel */
+    .keycap {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-bottom-width 0.12s ease !important;
+      cursor: pointer;
+    }
+    .keycap:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.12);
+    }
+    .keycap:active {
+      transform: translateY(2px) !important;
+      border-bottom-width: 2px !important;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    /* Mockup window hover elevation */
+    .mockup-win {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    .mockup-win:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12) !important;
+    }
+
+    /* Slide Content Staggered Entrance Animations */
+    .slide .slide-header {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .slide.active .slide-header {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide .slide-body > * {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .slide.active .slide-body > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger children in grids and cards */
+    .slide.active .grid-2 > :nth-child(1),
+    .slide.active .grid-3 > :nth-child(1),
+    .slide.active .grid-4 > :nth-child(1) {
+      animation: itemFadeUp 0.55s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .slide.active .grid-2 > :nth-child(2),
+    .slide.active .grid-3 > :nth-child(2),
+    .slide.active .grid-4 > :nth-child(2) {
+      animation: itemFadeUp 0.55s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .slide.active .grid-3 > :nth-child(3),
+    .slide.active .grid-4 > :nth-child(3) {
+      animation: itemFadeUp 0.55s 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .slide.active .grid-4 > :nth-child(4) {
+      animation: itemFadeUp 0.55s 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes itemFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Key Quote Slide-in from left */
+    .slide .key-quote {
+      opacity: 0;
+      transform: translateX(-16px);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .slide.active .key-quote {
+      opacity: 1;
+      transform: translateX(0);
+      transition-delay: 0.28s;
+    }
+
+    /* Big Numbers Pop-in */
+    .slide.active .big-num {
+      animation: numPop 0.6s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes numPop {
+      0% { opacity: 0; transform: scale(0.85); }
+      70% { transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Cover Slide Specific Entrance */
+    .slide.cover .cover-top,
+    .slide.cover .cover-center,
+    .slide.cover .cover-bottom {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .slide.cover.active .cover-top {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.05s;
+    }
+    .slide.cover.active .cover-center {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.15s;
+    }
+    .slide.cover.active .cover-bottom {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.25s;
+    }
+
+    /* Closing Slide Specific Entrance */
+    .slide.closing > * {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .slide.closing.active > :nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.05s; }
+    .slide.closing.active > :nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.18s; }
+    .slide.closing.active > :nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.30s; }
+
+    /* SVG subtle scale & reveal */
+    .slide.active svg {
+      animation: svgFadeIn 0.65s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes svgFadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    #controls .ctrl-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="deck-frame">
+      <div id="progress-bar"></div>
+      <div id="track">
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 01: COVER                                           -->
+        <!-- ========================================================= -->
+        <section class="slide cover" data-part="PART 1 · 개발 방향성과 철학" data-title="AI 시대, 비전공자의 개발법">
+          <div class="cover-top">
+            <div class="org-pill">
+              <span style="width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block;"></span>
+              서울 중구청 AI활용 역량강화 특강
+            </div>
+          </div>
+
+          <div class="cover-center">
+            <h1 class="cover-title">AI 시대,<br /><span>비전공자 공무원의 개발법</span></h1>
+            <p class="cover-desc">서초구 AX 추진 사례로 정리한 실전 개발 방향성과 방법론<br />그리고 바이브코딩 시대의 핵심 경쟁력</p>
+          </div>
+
+          <div class="cover-bottom">
+            <div>
+              <div class="speaker-name">홍성민 주무관</div>
+              <div class="speaker-meta">서초구청 스마트도시과</div>
+
+            </div>
+            <div class="agenda-strip">
+              <div class="agenda-chip">
+                <div class="ch-num">PART 01 · 01–10</div>
+                <div class="ch-txt">개발 방향성과 철학</div>
+              </div>
+              <div class="agenda-chip">
+                <div class="ch-num">PART 02 · 11–17</div>
+                <div class="ch-txt">AI 활용 개발 방법론</div>
+              </div>
+              <div class="agenda-chip">
+                <div class="ch-num">PART 03 · 18–19</div>
+                <div class="ch-txt">AI 시대의 경쟁력</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 02: 100%를 목표로 하지 마세요                         -->
+        <!-- ========================================================= -->
+        <section data-coverage-intro class="slide" data-part="PART 1 · 개발 방향성과 철학" data-title="100%를 목표로 하지 마세요">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge">PART 1 · 개발 방향성과 철학</div>
+              <h2 class="slide-title">100%를 목표로 하지 마세요</h2>
+              <p class="slide-sub">완벽한 범용 시스템보다 실용적인 80~90% 업무 자동화 전략</p>
+            </div>
+            <div class="slide-num-badge">02 / 19</div>
+          </div>
+
+          <div class="slide-body">
+            <div class="grid-2" style="align-items:center; gap:36px;">
+              <!-- Left Visual: Work Structure Bar -->
+              <div class="card soft" style="padding:32px; gap:22px;">
+                <div style="font-size:16px;font-weight:800;color:var(--text-sub);">실제 행정·실무 업무의 구조</div>
+
+                <!-- Segmented Visual Bar -->
+                <div>
+                  <div style="display:flex;height:76px;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(37,99,235,0.12);">
+                    <div class="coverage-fill" style="--fill-duration:1s;--fill-delay:.15s;width:85%;background:linear-gradient(90deg,#2563eb,#3b82f6);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                      <span style="font-size:28px;font-weight:900;">80~90%</span>
+                      <span style="font-size:13px;font-weight:600;opacity:0.92;">정규화된 반복 업무</span>
+                    </div>
+                    <div class="coverage-fill" style="--fill-duration:.45s;--fill-delay:1.15s;width:15%;background:linear-gradient(90deg,#b91c1c,#dc2626);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:2px solid #fff;">
+                      <span style="font-size:17px;font-weight:800;">10%</span>
+                      <span style="font-size:11px;font-weight:700;">예외</span>
+                    </div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:14px;font-weight:600;">
+                    <span style="color:var(--accent);">▲ 시스템 집중 영역 (명확한 처리 가능)</span>
+                    <span style="color:var(--red);">특이·예외 케이스 ▲</span>
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px;">
+                  <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;">
+                    <div style="font-size:13px;font-weight:700;color:var(--text-light);">AI의 본질</div>
+                    <div style="font-size:17px;font-weight:800;margin-top:4px;">확률론 기반 계산</div>
+                    <div style="font-size:13.5px;color:var(--text-sub);margin-top:4px;">높은 확률 ≠ 항상 100% 정답</div>
+                  </div>
+                  <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;">
+                    <div style="font-size:13px;font-weight:700;color:var(--text-light);">개발자의 원칙</div>
+                    <div style="font-size:17px;font-weight:800;margin-top:4px;color:var(--accent);">기능적 한계 명확화</div>
+                    <div style="font-size:13.5px;color:var(--text-sub);margin-top:4px;">범용성은 가장 마지막 가치</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Core Message -->
+              <div style="display:flex;flex-direction:column;gap:20px;">
+                <div class="card accent" style="padding:30px;">
+                  <div class="tag" style="background:var(--accent);color:#fff;margin-bottom:14px;">핵심 전략</div>
+                  <div style="display:flex;align-items:baseline;gap:12px;">
+                    <span class="big-num" style="color:var(--accent);">80~90%</span>
+                    <span style="font-size:24px;font-weight:800;color:var(--text-main);">+ 5% 보완</span>
+                  </div>
+                  <p style="font-size:18px;color:var(--text-sub);margin-top:12px;line-height:1.55;">
+                    100의 노력으로 100%를 추구하기보다,<br />
+                    <strong style="color:var(--text-main);">10의 노력으로 80~90%를 확실히 해결</strong>하는 구조
+                  </p>
+                </div>
+
+                <div class="card danger" style="padding:22px 26px;">
+                  <div style="font-size:15px;font-weight:800;color:var(--red);margin-bottom:6px;">외주·발주 현장의 실전 팁</div>
+                  <div style="font-size:18px;font-weight:700;color:#7f1d1d;line-height:1.45;">
+                    기능적 한계를 스스로 정의할 수 있어야<br />
+                    “다 됩니다”라는 AI 업체에 속지 않습니다.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="deck-footer-brand">서울 중구청 AI활용 역량강화 특강</div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 03: 개발 노력과 성과는 비례하지 않습니다 (SPOTLIGHT 1)  -->
+        <!-- ========================================================= -->
+        <section class="slide" data-part="PART 1 · 개발 방향성과 철학" data-title="개발 노력과 성과는 비례하지 않습니다">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge">PART 1 · 개발 방향성과 철학</div>
+              <h2 class="slide-title">개발 노력과 성과는 비례하지 않습니다</h2>
+              <p class="slide-sub">기능 완성도가 90%를 넘어서는 순간, 예외 처리 비용은 기하급수적으로 급증합니다</p>
+            </div>
+            <div class="slide-num-badge">03 / 19</div>
+          </div>
+
+          <div class="slide-body">
+            <div style="display:grid;grid-template-columns:1.65fr 1fr;gap:28px;align-items:center;">
+              <!-- Crisp SVG Exponential Curve -->
+              <div class="card" style="padding:20px 24px 16px 20px;">
+                <svg viewBox="0 0 680 390" style="width:100%;max-height:335px;height:auto;display:block;">
+                  <defs>
+                    <linearGradient id="sweetZone" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.16"/>
+                      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.02"/>
+                    </linearGradient>
+                    <linearGradient id="dangerZone" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.20"/>
+                      <stop offset="100%" stop-color="#dc2626" stop-opacity="0.03"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Zone Backgrounds -->
+                  <rect x="74" y="34" width="446" height="296" fill="url(#sweetZone)" />
+                  <rect x="520" y="34" width="110" height="296" fill="url(#dangerZone)" />
+
+                  <!-- Grid Lines -->
+                  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4">
+                    <line x1="74" y1="90" x2="630" y2="90" />
+                    <line x1="74" y1="150" x2="630" y2="150" />
+                    <line x1="74" y1="210" x2="630" y2="210" />
+                    <line x1="74" y1="270" x2="630" y2="270" />
+                  </g>
+
+                  <!-- Divider at ~85-90% -->
+                  <line x1="520" y1="34" x2="520" y2="330" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5" />
+
+                  <!-- Axes -->
+                  <line x1="74" y1="330" x2="642" y2="330" stroke="#334155" stroke-width="2.5" />
+                  <line x1="74" y1="330" x2="74" y2="24" stroke="#334155" stroke-width="2.5" />
+
+                  <!-- Axis Labels -->
+                  <text x="355" y="374" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">업무 자동화 · 기능 완성도 (%)</text>
+                  <text x="24" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="#475569" transform="rotate(-90 24 185)">투입 노력 / 개발 비용</text>
+
+                  <!-- X ticks -->
+                  <text x="74" y="352" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">0%</text>
+                  <text x="300" y="352" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">50%</text>
+                  <text x="520" y="352" text-anchor="middle" font-size="14" font-weight="800" fill="#2563eb">85~90%</text>
+                  <text x="624" y="352" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">100%</text>
+
+                  <!-- Y ticks -->
+                  <text x="64" y="334" text-anchor="end" font-size="13" font-weight="600" fill="#64748b">0</text>
+                  <text x="64" y="294" text-anchor="end" font-size="14" font-weight="800" fill="#2563eb">10</text>
+                  <text x="64" y="54" text-anchor="end" font-size="14" font-weight="800" fill="#dc2626">100</text>
+
+                  <!-- Curve: Smooth low effort up to 85-90%, then vertical spike -->
+                  <path class="efficiency-curve" pathLength="1" style="--draw-time:1.15s;--draw-delay:.25s" d="M 74 328 C 200 322, 390 312, 520 286" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" />
+                  <path class="efficiency-curve" pathLength="1" style="--draw-time:.8s;--draw-delay:1.68s" d="M 520 286 C 572 272, 606 185, 624 44" fill="none" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round" />
+
+                  <!-- Key Dots -->
+                  <circle class="efficiency-marker" style="--draw-delay:1.4s" cx="520" cy="286" r="8" fill="#2563eb" stroke="#ffffff" stroke-width="3" />
+                  <circle class="efficiency-marker" style="--draw-delay:2.48s" cx="624" cy="44" r="8" fill="#dc2626" stroke="#ffffff" stroke-width="3" />
+
+                  <!-- Callout Annotations -->
+                  <g transform="translate(150, 195)">
+                    <rect x="0" y="0" width="286" height="72" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+                    <text x="16" y="27" font-size="15" font-weight="800" fill="#1d4ed8">최적 효율 구간 (Sweet Spot)</text>
+                    <text x="16" y="52" font-size="13.5" font-weight="600" fill="#475569">노력 10으로 정규 업무 80~90% 해결</text>
+                  </g>
+
+                  <g transform="translate(362, 54)">
+                    <rect x="0" y="0" width="234" height="78" rx="10" fill="#ffffff" stroke="#fecaca" stroke-width="1.5" />
+                    <text x="16" y="26" font-size="15" font-weight="800" fill="#dc2626">비용 폭증 구간 (+80~90)</text>
+                    <text x="16" y="49" font-size="13" font-weight="600" fill="#7f1d1d">3~5%의 예외·오류 해결에</text>
+                    <text x="16" y="67" font-size="13" font-weight="600" fill="#7f1d1d">전체보다 더 많은 에너지 소모</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Right Insight Cards -->
+              <div data-efficiency-cards style="display:flex;flex-direction:column;gap:18px;">
+                <div class="card accent" style="padding:24px;">
+                  <div style="font-size:13px;font-weight:800;color:var(--accent);margin-bottom:6px;">정규화 업무 (80~90%)</div>
+                  <div style="font-size:28px;font-weight:900;color:var(--text-main);">노력 10</div>
+                  <div style="font-size:15px;color:var(--text-sub);margin-top:6px;line-height:1.45;">일반적 업무 흐름을 자동화하는 데는 큰 비용이 들지 않음</div>
+                </div>
+
+                <div class="card danger" style="padding:24px;">
+                  <div style="font-size:13px;font-weight:800;color:var(--red);margin-bottom:6px;">예외·특이 케이스 (나머지 5~10%)</div>
+                  <div style="font-size:28px;font-weight:900;color:#991b1b;">추가 노력 +80~90</div>
+                  <div style="font-size:15px;color:#7f1d1d;margin-top:6px;line-height:1.45;">장애 요소와 극소수 예외를 완벽히 막으려다 프로젝트가 정체됨</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-quote danger">
+            <span>“마지막 10%가 가장 비쌀 수 있습니다.”</span>
+            <span style="font-size:14px;font-weight:700;opacity:0.85;">80~90% 구현 후 핵심 5%만 선별 보완</span>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 04: 작은 개발, 누적되는 큰 성과                         -->
+        <!-- ========================================================= -->
+        <section class="slide" data-part="PART 1 · 개발 방향성과 철학" data-title="작은 개발, 누적되는 큰 성과">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge">PART 1 · 개발 방향성과 철학</div>
+              <h2 class="slide-title">작은 개발, 누적되는 큰 성과</h2>
+              <p class="slide-sub">10의 개발 노력으로 매번 3~5를 절감하면, 시간과 사례가 쌓여 50·100의 성과가 됩니다</p>
+            </div>
+            <div class="slide-num-badge">04 / 19</div>
+          </div>
+
+          <div class="slide-body">
+            <div style="display:grid;grid-template-columns:1fr 1.8fr;gap:30px;align-items:center;">
+              <!-- Left Equation Cards -->
+              <div data-roi-cards style="display:flex;flex-direction:column;gap:16px;">
+                <div class="card soft" style="padding:22px 24px;">
+                  <div style="font-size:13px;font-weight:700;color:var(--text-light);">1회 초기 개발 투입</div>
+                  <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;">
+                    <span style="font-size:44px;font-weight:900;color:var(--text-main);">10</span>
+                    <span style="font-size:16px;font-weight:700;color:var(--text-sub);">의 작은 노력</span>
+                  </div>
+                </div>
+                <div style="text-align:center;font-size:22px;font-weight:900;color:var(--accent);">↓</div>
+                <div class="card accent" style="padding:22px 24px;">
+                  <div style="font-size:13px;font-weight:700;color:var(--accent);">업무 1건당 절감</div>
+                  <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;">
+                    <span style="font-size:44px;font-weight:900;color:var(--accent);">3 ~ 5</span>
+                    <span style="font-size:16px;font-weight:700;color:var(--text-main);">반복 절감</span>
+                  </div>
+                </div>
+                <div style="text-align:center;font-size:22px;font-weight:900;color:var(--green);">↓</div>
+                <div class="card success" style="padding:22px 24px;">
+                  <div style="font-size:13px;font-weight:700;color:var(--green);">시간·사례 누적 효과</div>
+                  <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;">
+                    <span style="font-size:44px;font-weight:900;color:var(--green);">50 → 100+</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Cumulative ROI Chart -->
+              <div class="card" style="padding:26px 28px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span style="font-size:17px;font-weight:800;color:var(--text-main);">초기 투입(10) 대비 누적 업무 절감량</span>
+                  <span class="tag" style="background:var(--green-soft);color:var(--green);border:1px solid var(--green-border);">ROI 폭발 구간</span>
+                </div>
+                <svg viewBox="0 0 640 350" style="width:100%;max-height:330px;height:auto;display:block;">
+                  <defs>
+                    <linearGradient id="cumGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+                      <stop offset="100%" stop-color="#10b981" stop-opacity="0.02"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Grid -->
+                  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4">
+                    <line x1="60" y1="50" x2="600" y2="50" />
+                    <line x1="60" y1="120" x2="600" y2="120" />
+                    <line x1="60" y1="190" x2="600" y2="190" />
+                    <line x1="60" y1="260" x2="600" y2="260" />
+                  </g>
+
+                  <!-- Baseline Cost = 10 -->
+                  <line x1="60" y1="274" x2="600" y2="274" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4" />
+                  <text x="595" y="266" text-anchor="end" font-size="13" font-weight="700" fill="#64748b">초기 개발 노력 = 10 (고정)</text>
+
+                  <!-- Axes -->
+                  <line x1="60" y1="300" x2="610" y2="300" stroke="#334155" stroke-width="2" />
+                  <line x1="60" y1="300" x2="60" y2="30" stroke="#334155" stroke-width="2" />
+
+                  <!-- Cumulative Area -->
+                  <polygon class="roi-area" points="60,300 85,290 190,262 320,210 455,140 580,50 580,300" fill="url(#cumGrad)" />
+
+                  <!-- Cumulative Line -->
+                  <g fill="none" stroke="#059669" stroke-width="5" stroke-linecap="round">
+                    <path class="efficiency-curve" pathLength="1" style="--draw-time:.42s;--draw-delay:0.25s" d="M60 300 L85 290"/>
+                    <path class="efficiency-curve" pathLength="1" style="--draw-time:.42s;--draw-delay:0.97s" d="M85 290 L190 262"/>
+                    <path class="efficiency-curve" pathLength="1" style="--draw-time:.42s;--draw-delay:1.69s" d="M190 262 L320 210"/>
+                    <path class="efficiency-curve" pathLength="1" style="--draw-time:.42s;--draw-delay:2.41s" d="M320 210 L455 140"/>
+                    <path class="efficiency-curve" pathLength="1" style="--draw-time:.42s;--draw-delay:3.13s" d="M455 140 L580 50"/>
+                  </g>
+
+                  <!-- Bars showing incremental savings -->
+                  <g fill="#059669">
+                    <circle class="roi-dot" style="--draw-delay:0.67s" cx="85" cy="290" r="6" />
+                    <circle class="roi-dot" style="--draw-delay:1.39s" cx="190" cy="262" r="7" stroke="#fff" stroke-width="2.5" />
+                    <circle class="roi-dot" style="--draw-delay:2.11s" cx="320" cy="210" r="7" stroke="#fff" stroke-width="2.5" />
+                    <circle class="roi-dot" style="--draw-delay:2.83s" cx="455" cy="140" r="8" stroke="#fff" stroke-width="2.5" />
+                    <path class="roi-dot" style="--draw-delay:3.55s" d="M 578.6 39.8 Q 580 37 581.4 39.8 L 583.4 43.8 Q 584.3 45.7 586.2 46.0 L 590.2 46.6 Q 593 47 591.0 49.0 L 588.0 51.9 Q 586.6 53.3 586.9 55.2 L 587.6 59.2 Q 588 62 585.4 60.7 L 581.8 58.7 Q 580 57.8 578.2 58.7 L 574.6 60.7 Q 572 62 572.4 59.2 L 573.1 55.2 Q 573.4 53.3 572.0 51.9 L 569.0 49.0 Q 567 47 569.8 46.6 L 573.8 46.0 Q 575.7 45.7 576.6 43.8 Z" fill="#059669" stroke="#fff" stroke-width="4.8" stroke-linejoin="round" />
+                  </g>
+
+                  <!-- Value Labels -->
+                  <text x="85" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">+4</text>
+                  <text x="190" y="246" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">15 (손익분기)</text>
+                  <text x="320" y="194" text-anchor="middle" font-size="15" font-weight="800" fill="#059669">35</text>
+                  <text x="455" y="122" text-anchor="middle" font-size="17" font-weight="900" fill="#059669">65</text>
+                  <text x="565" y="34" text-anchor="middle" font-size="20" font-weight="900" fill="#047857">100+</text>
+
+                  <!-- X labels -->
+                  <text x="85" y="325" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">1회</text>
+                  <text x="190" y="325" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">4회</text>
+                  <text x="320" y="325" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">10회</text>
+                  <text x="455" y="325" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">18회</text>
+                  <text x="580" y="325" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">반복 누적 →</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="deck-footer-brand">서울 중구청 AI활용 역량강화 특강</div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 05: 모든 기능이 중요한 것은 아닙니다 (SPOTLIGHT 2)     -->
+        <!-- ========================================================= -->
+        <section class="slide" data-part="PART 1 · 개발 방향성과 철학" data-title="모든 기능이 중요한 것은 아닙니다">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge">PART 1 · 개발 방향성과 철학</div>
+              <h2 class="slide-title">모든 기능이 중요한 것은 아닙니다</h2>
+              <p class="slide-sub">시스템의 궁극적 목적을 기준으로 기능을 4가지로 분류해 에너지를 집중합니다</p>
+            </div>
+            <div class="slide-num-badge">05 / 19</div>
+          </div>
+
+          <div class="slide-body">
+            <!-- Priority Matrix 2x2 -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:20px;height:100%;">
+              <!-- 1. 필수 -->
+              <div class="card" data-preserve-card-color style="border-color:#2563eb;border-width:2px;background:linear-gradient(135deg,#eff6ff 0%,#ffffff 100%);justify-content:space-between;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="tag" style="background:#2563eb;color:#fff;font-size:14px;padding:6px 14px;">1순위 · 최우선</span>
+                  <span style="font-size:14px;font-weight:800;color:var(--accent);">MUST HAVE</span>
+                </div>
+                <div>
+                  <div style="font-size:32px;font-weight:900;color:var(--text-main);">필수 기능</div>
+                  <div style="font-size:18px;font-weight:600;color:var(--text-sub);margin-top:6px;">시스템의 핵심 목적을 달성하는 본질 기능</div>
+                </div>
+              </div>
+
+              <!-- 2. 편의 -->
+              <div class="card" data-preserve-card-color data-feature-build style="border-color:#059669;border-width:2px;background:linear-gradient(135deg,#ecfdf5 0%,#ffffff 100%);justify-content:space-between;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="tag" style="background:#059669;color:#fff;font-size:14px;padding:6px 14px;">2순위 · 보조보다 중요!</span>
+                  <span style="font-size:14px;font-weight:800;color:var(--green);">USABILITY</span>
+                </div>
+                <div>
+                  <div style="font-size:32px;font-weight:900;color:var(--text-main);">편의 기능</div>
+                  <div style="font-size:18px;font-weight:600;color:var(--text-sub);margin-top:6px;">실사용성을 결정하는 기능·디자인 요소 (사용자 피드백 기반)</div>
+                </div>
+              </div>
+
+              <!-- 3. 보조 -->
+              <div class="card soft" data-feature-build style="justify-content:space-between;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="tag" style="background:#64748b;color:#fff;font-size:14px;padding:6px 14px;">3순위 · 선택 추가</span>
+                  <span style="font-size:14px;font-weight:800;color:#64748b;">NICE TO HAVE</span>
+                </div>
+                <div>
+                  <div style="font-size:32px;font-weight:900;color:var(--text-main);">보조 기능</div>
+                  <div style="font-size:18px;font-weight:600;color:var(--text-sub);margin-top:6px;">필수·편의 확보 후 필요에 따라 점진적으로 추가</div>
+                </div>
+              </div>
+
+              <!-- 4. 과도 -->
+              <div class="card danger" data-feature-build style="border-width:2px;justify-content:space-between;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="tag" style="background:#dc2626;color:#fff;font-size:14px;padding:6px 14px;">배제 대상 · 범위 제한</span>
+                  <span style="font-size:14px;font-weight:800;color:var(--red);">AVOID / TRAP</span>
+                </div>
+                <div>
+                  <div style="font-size:32px;font-weight:900;color:#991b1b;">과도한 기능</div>
+                  <div style="font-size:18px;font-weight:600;color:#7f1d1d;margin-top:6px;">“이것도 있으면 좋겠다” 욕심 → 에너지 소모만 크고 성과 없는 늪</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-quote success">
+            <span>“사용자가 원하는 편의성이 진짜 편의성입니다.”</span>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 06: 편의성은 사용자가 결정합니다                        -->
+        <!-- ========================================================= -->
+        <section class="slide" data-part="PART 1 · 개발 방향성과 철학" data-title="편의성은 사용자가 결정합니다">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge">PART 1 · 개발 방향성과 철학</div>
+              <h2 class="slide-title">편의성은 사용자가 결정합니다</h2>
+              <p class="slide-sub">개발자 머릿속에서 나온 편의 기능은 대부분 ‘과도한 기능’으로 귀결됩니다</p>
+            </div>
+            <div class="slide-num-badge">06 / 19</div>
+          </div>
+
+          <div class="slide-body">
+            <div style="display:grid;grid-template-columns:1fr 72px 1fr;align-items:center;gap:12px;">
+              <!-- Left: Developer's Illusion -->
+              <div class="card danger" style="padding:36px 32px;height:100%;justify-content:space-between;">
+                <div>
+                  <span class="tag" style="background:#dc2626;color:#fff;margin-bottom:16px;">착각의 함정</span>
+                  <h3 style="font-size:28px;font-weight:900;color:#991b1b;">개발자가 상상한 편의</h3>
+                </div>
+                <div data-convenience-flow style="display:flex;flex-direction:column;gap:14px;margin:24px 0;">
+                  <div style="background:#fff;border:1px solid var(--red-border);border-radius:12px;padding:16px 20px;font-size:17px;font-weight:700;color:#7f1d1d;">
+                    1. 개발자 머릿속 아이디어로 기능 추가
+                  </div>
+                  <div style="text-align:center;color:var(--red);font-weight:900;">↓</div>
+                  <div style="background:#fff;border:1px solid var(--red-border);border-radius:12px;padding:16px 20px;font-size:17px;font-weight:700;color:#7f1d1d;">
+                    2. 실제로는 과도한 기능 개발에 에너지 소진
+                  </div>
+                  <div style="text-align:center;color:var(--red);font-weight:900;">↓</div>
+                  <div style="background:#fee2e2;border:1.5px solid #fca5a5;border-radius:12px;padding:16px 20px;font-size:18px;font-weight:800;color:#991b1b;">
+                    “이 좋은 걸 왜 몰라주지?” → 늪에 빠짐
+                  </div>
+                </div>
+              </div>
+
+              <!-- Center VS Badge -->
+              <div style="display:flex;justify-content:center;">
+                <div style="width:56px;height:56px;border-radius:50%;background:var(--text-main);color:#fff;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,0.18);">VS</div>
+              </div>
+
+              <!-- Right: User's Reality -->
+              <div class="card accent" style="padding:36px 32px;height:100%;justify-content:space-between;">
+                <div>
+                  <span class="tag" style="background:var(--accent);color:#fff;margin-bottom:16px;">진짜 사용성</span>
+                  <h3 style="font-size:28px;font-weight:900;color:var(--accent-dark);">사용자가 요구한 편의</h3>
+                </div>
+                <div data-convenience-flow style="display:flex;flex-direction:column;gap:14px;margin:24px 0;">
+                  <div style="background:#fff;border:1px solid var(--accent-border);border-radius:12px;padding:16px 20px;font-size:17px;font-weight:700;color:var(--text-main);">
+                    1. 필수 기능만 먼저 빠르게 배포
+                  </div>
+                  <div style="text-align:center;color:var(--accent);font-weight:900;">↓</div>
+                  <div style="background:#fff;border:1px solid var(--accent-border);border-radius:12px;padding:16px 20px;font-size:17px;font-weight:700;color:var(--text-main);">
+                    2. 실제 사용자의 불편·피드백 직접 수집
+                  </div>
+                  <div style="text-align:center;color:var(--accent);font-weight:900;">↓</div>
+                  <div style="background:#dbeafe;border:1.5px solid #93c5fd;border-radius:12px;padding:16px 20px;font-size:18px;font-weight:800;color:var(--accent-dark);">
+                    기능·디자인 개선 → 즉각적인 체감 성과
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="deck-footer-brand">서울 중구청 AI활용 역량강화 특강</div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 07: 효율과 재미가 지속성을 만듭니다                     -->
+        <!-- ========================================================= -->
+        <section class="slide" data-part="PART 1 · 개발 방향성과 철학" data-title="효율과 재미가 지속성을 만듭니다">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge">PART 1 · 개발 방향성과 철학</div>
+              <h2 class="slide-title">효율과 재미가 지속성을 만듭니다</h2>
+              <p class="slide-sub">개인 개발에서 가장 흔한 실패 원인은 기술 부족이 아니라 ‘무기력감’입니다</p>
+            </div>
+            <div class="slide-num-badge">07 / 19</div>
+          </div>
+
+          <div class="slide-body" style="gap:24px;">
+            <!-- Burnout Flow -->
+            <div class="card danger" style="padding:26px 32px;">
+              <div style="font-size:14px;font-weight:800;color:var(--red);margin-bottom:14px;">STOP · 개인 개발·스타트업이 멈추는 패턴</div>
+              <div data-sequential-flow style="display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr 36px 1fr;align-items:center;gap:6px;">
+                <div style="background:#fff;border:1px solid var(--red-border);border-radius:12px;padding:18px;text-align:center;">
+                  <div style="font-size:18px;font-weight:800;color:#991b1b;">과도한 기능 투입</div>
+                  <div style="font-size:13.5px;color:#7f1d1d;margin-top:4px;">과도한 시간·힘 소모</div>
+                </div>
+                <div style="text-align:center;font-size:22px;font-weight:900;color:var(--red);">→</div>
+                <div style="background:#fff;border:1px solid var(--red-border);border-radius:12px;padding:18px;text-align:center;">
+                  <div style="font-size:18px;font-weight:800;color:#991b1b;">인정 욕구 누적</div>
+                  <div style="font-size:13.5px;color:#7f1d1d;margin-top:4px;">“이만큼 고생했는데”</div>
+                </div>
+                <div style="text-align:center;font-size:22px;font-weight:900;color:var(--red);">→</div>
+                <div style="background:#fff;border:1px solid var(--red-border);border-radius:12px;padding:18px;text-align:center;">
+                  <div style="font-size:18px;font-weight:800;color:#991b1b;">기대 미충족</div>
+                  <div style="font-size:13.5px;color:#7f1d1d;margin-top:4px;">사용자 반응 저조</div>
+                </div>
+                <div style="text-align:center;font-size:22px;font-weight:900;color:var(--red);">→</div>
+                <div style="background:#dc2626;border-radius:12px;padding:18px;text-align:center;color:#fff;">
+                  <div style="font-size:18px;font-weight:900;">피로 · 무기력</div>
+                  <div style="font-size:13.5px;opacity:0.9;margin-top:4px;">개발 침체 및 중단</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sustainable Flow -->
+            <div class="card success" style="padding:26px 32px;">
+              <div style="font-size:14px;font-weight:800;color:var(--green);margin-bottom:14px;">LONG-RUN · 지치지 않고 오래 가는 개발 프로세스</div>
+              <div data-sequential-flow style="display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr 36px 1fr;align-items:center;gap:6px;">
+                <div style="background:#fff;border:1px solid var(--green-border);border-radius:12px;padding:18px;text-align:center;">
+                  <div style="font-size:18px;font-weight:800;color:#065f46;">핵심 기능 집중</div>
+                  <div style="font-size:13.5px;color:#047857;margin-top:4px;">최대한 힘을 덜 뺌</div>
+                </div>
+                <div style="text-align:center;font-size:22px;font-weight:900;color:var(--green);">→</div>
+                <div style="background:#fff;border:1px solid var(--green-border);border-radius:12px;padding:18px;text-align:center;">
+                  <div style="font-size:18px;font-weight:800;color:#065f46;">기대 부채 최소화</div>
+                  <div style="font-size:13.5px;color:#047857;margin-top:4px;">인정 욕구 압박 감소</div>
+                </div>
+                <div style="text-align:center;font-size:22px;font-weight:900;color:var(--green);">→</div>
+                <div style="background:#fff;border:1px solid var(--green-border);border-radius:12px;padding:18px;text-align:center;">
+                  <div style="font-size:18px;font-weight:800;color:#065f46;">빠른 성과 체감</div>
+                  <div style="font-size:13.5px;color:#047857;margin-top:4px;">만드는 즐거움 유지</div>
+                </div>
+                <div style="text-align:center;font-size:22px;font-weight:900;color:var(--green);">→</div>
+                <div style="background:#059669;border-radius:12px;padding:18px;text-align:center;color:#fff;">
+                  <div style="font-size:18px;font-weight:900;">효율 · 재미 · 지속</div>
+                  <div style="font-size:13.5px;opacity:0.9;margin-top:4px;">롱런하는 개발자</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="deck-footer-brand">서울 중구청 AI활용 역량강화 특강</div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 08: 누구를 위한 개발인가?                              -->
+        <!-- ========================================================= -->
+        <section class="slide" data-preserve-card-color data-part="PART 1 · 개발 방향성과 철학" data-title="누구를 위한 개발인가?">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge">PART 1 · 개발 방향성과 철학</div>
+              <h2 class="slide-title">누구를 위한 개발인가?</h2>
+              <p class="slide-sub">대상에 따라 인터페이스, 복잡도, 설계 방식이 완전히 달라집니다</p>
+            </div>
+            <div class="slide-num-badge">08 / 19</div>
+          </div>
+
+          <div class="slide-body">
+            <div class="grid-3" data-sequential-flow style="height:390px;">
+              <!-- 1. User -->
+              <div class="card accent" id="user-centered-card" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="user-centered-example" style="border-width:2px;justify-content:space-between;cursor:pointer;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                    <div style="width:56px;height:56px;border-radius:14px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;">
+                      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <span class="tag" style="background:var(--accent);color:#fff;">우리의 주력 대상</span>
+                  </div>
+                  <h3 style="font-size:26px;font-weight:900;color:var(--text-main);">사용자를 위한 개발</h3>
+                  <p style="font-size:16px;color:var(--text-sub);margin-top:10px;line-height:1.55;">
+                    대부분의 서비스 프로그램
+                  </p>
+                </div>
+                <div style="background:#fff;border:1px solid var(--accent-border);border-radius:12px;padding:16px;font-size:15px;font-weight:700;color:var(--accent-dark);line-height:1.45;">
+                  디지털 약자의 컴퓨터 능력까지 반드시 고려
+                </div>
+              </div>
+
+              <!-- 2. Developer -->
+              <div class="card soft" style="justify-content:space-between;background:#f0fdf4;border:2px solid #bbebca;">
+                <div>
+                  <div style="width:56px;height:56px;border-radius:14px;background:#15803d;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  </div>
+                  <h3 style="font-size:26px;font-weight:900;color:var(--text-main);">개발자를 위한 개발</h3>
+                  <p style="font-size:16px;color:var(--text-sub);margin-top:10px;line-height:1.55;">
+                    다른 개발자가 가져다 쓸 수 있는 도구 제작
+                  </p>
+                </div>
+                <div style="background:#fff;border:1px solid #bbebca;border-radius:12px;padding:16px;font-size:15px;font-weight:700;color:#166534;line-height:1.45;">
+                  라이브러리 · 모듈 · SDK · 오픈소스 프로젝트
+                </div>
+              </div>
+
+              <!-- 3. AI -->
+              <div class="card soft" style="justify-content:space-between;background:#fff4f4;border-color:#fecaca;border-width:2px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;">
+                  <div style="width:56px;height:56px;border-radius:14px;background:#be343c;color:#fff;display:flex;align-items:center;justify-content:center;">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+
+                  </div>
+                  <span class="tag" style="display:inline-flex;align-items:center;gap:6px;background:#b91c2b;color:#fff;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9Z" fill="#ffd64e" stroke="#ffd64e" stroke-width="2.5" stroke-linejoin="round"/></svg>HOT
+                  </span>
+                  </div>
+                  <h3 style="font-size:26px;font-weight:900;color:var(--text-main);">AI를 위한 개발</h3>
+
+                  <p style="font-size:16px;color:var(--text-sub);margin-top:10px;line-height:1.55;">
+                    AI 에이전트가 직접 호출해 실행하는 도구와 규칙
+                  </p>
+                </div>
+                <div style="background:#fff;border:1px solid #fecaca;border-radius:12px;padding:16px;font-size:15px;font-weight:700;color:#9f2430;line-height:1.45;">
+                  MCP · CLI · 규칙(MarkDown) 정의
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="deck-footer-brand">서울 중구청 AI활용 역량강화 특강</div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 09: 최소한의 행동으로 최대의 효과 (즉시로 사례)         -->
+        <!-- ========================================================= -->
+        <section class="slide" data-part="PART 1 · 개발 방향성과 철학" data-title="최소한의 행동으로 최대의 효과">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge">PART 1 · 실제 사례 — 즉시로</div>
+              <h2 class="slide-title">최소한의 행동으로 최대의 효과</h2>
+              <p class="slide-sub">사용 설명서가 길어지면 실패한 설계 — 기존 습관 그대로 목적을 달성하게 하라</p>
+            </div>
+            <div class="slide-num-badge">09 / 19</div>
+          </div>
+
+          <div class="slide-body">
+            <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:center;">
+              <!-- Left: Interaction Flow -->
+              <div style="display:flex;flex-direction:column;gap:18px;">
+                <div class="card soft" style="padding:20px 24px;">
+                  <div style="font-size:13px;font-weight:800;color:var(--text-light);">현장의 불편</div>
+                  <div style="font-size:18px;font-weight:700;margin-top:4px;line-height:1.45;">
+                    문서에 법조항 번호만 적혀 있어<br />세부 조문을 매번 브라우저에 검색해야 함
+                  </div>
+                </div>
+
+                <div class="card accent" style="padding:24px;text-align:center;">
+                  <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:14px;">즉시로의 해결 방식 (기존 습관 활용)</div>
+                  <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px;">
+                    <span class="keycap">Ctrl</span>
+                    <span style="font-size:24px;font-weight:900;color:var(--accent);">+</span>
+                    <span class="keycap">C</span>
+                  </div>
+                  <div style="font-size:16px;font-weight:700;color:var(--text-main);">
+                    조문을 드래그해 복사하기만 하면 즉시 조문 팝업
+                  </div>
+                </div>
+
+                <div style="font-size:16px;font-weight:700;color:var(--text-sub);padding-left:6px;">
+                  • 새로운 조작법 학습 <strong style="color:var(--accent);">ZERO</strong><br />
+                  • 클릭 · 기본 단축키만으로 시스템 목적 달성
+                </div>
+              </div>
+
+              <!-- Right: Mockup / Screenshot Slot -->
+              <!-- 실제 발표 시 아래 mockup-win 영역을 <img src="jeuksiro.png"> 또는 <video>로 교체 가능 -->
+              <div class="mockup-win" style="height:390px;">
+                <div class="mockup-bar">
+                  <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                  <span class="mockup-title">업무 문서.hwp  —  실제 사례: 「즉시로」 작동 개념도 (시연 화면 교체 가능)</span>
+                </div>
+                <div style="position:relative;flex:1;padding:26px;background:#f8fafc;display:flex;flex-direction:column;gap:14px;">
+                  <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:18px;font-size:14px;color:#475569;line-height:1.7;">
+                    <div style="font-weight:800;color:#0f172a;margin-bottom:6px;">[검토 보고서] AI 행정시스템 도입 관련 법령 검토</div>
+                    1. 본 사업은 <span style="background:#bfdbfe;color:#1e3a8a;font-weight:800;padding:2px 6px;border-radius:4px;">인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 제31조</span>에 따라 투명성 확보 의무를 준수하여야 함.<br />
+                    2. 개인정보 처리 시 관련 법령의 안전조치 기준을 적용함.
+                  </div>
+
+                  <!-- Floating Instant Popup -->
+                  <div data-instant-law-build style="position:absolute;right:24px;bottom:22px;width:430px;background:#ffffff;border:2px solid var(--accent);border-radius:14px;box-shadow:0 18px 36px rgba(37,99,235,0.22);overflow:hidden;">
+                    <div style="background:var(--accent);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;">
+                      <span style="font-size:14px;font-weight:800;">⚡ 즉시로 — 법령 원문 즉시 조회</span>
+                      <span style="font-size:11px;background:rgba(255,255,255,0.22);padding:2px 8px;border-radius:999px;">Ctrl+C 감지</span>
+                    </div>
+                    <div style="padding:16px;font-size:13.5px;line-height:1.6;color:#1e293b;">
+                      <div style="font-weight:800;color:var(--accent-dark);margin-bottom:6px;">인공지능 기본법 제31조 (인공지능 투명성 확보 의무)</div>
+                      ① 인공지능사업자는 고영향 인공지능 또는 생성형 인공지능을 이용한 제품·서비스를 제공하는 경우, 그 사실을 이용자에게 사전에 고지하여야 한다.<br />
+                      <span style="color:#64748b;font-size:12px;">※ 브라우저 전환 없이 문서 위에서 바로 확인</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="deck-footer-brand">서울 중구청 AI활용 역량강화 특강</div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 10: AI의 가치를 눈으로 보여주세요 (시각화 전략)          -->
+        <!-- ========================================================= -->
+        <section class="slide" data-part="PART 1 · 개발 방향성과 철학" data-title="AI의 가치를 눈으로 보여주세요">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge">PART 1 · 실제 사례 — 시각화 전략</div>
+              <h2 class="slide-title">AI의 가치를 눈으로 보여주세요</h2>
+              <p class="slide-sub">백엔드에서 보이지 않게 작동하는 AI — 시각화가 신뢰성과 차별성을 증명합니다</p>
+            </div>
+            <div class="slide-num-badge">10 / 19</div>
+          </div>
+
+          <div class="slide-body" style="gap:18px;">
+            <div class="grid-2" style="gap:24px;">
+              <!-- Case 1: 서초 AI전트 -->
+              <!-- 실제 발표 시 캡처 이미지로 교체 가능 -->
+              <div class="mockup-win">
+                <div class="mockup-bar">
+                  <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                  <span class="mockup-title">사례 1 · 서초 AI전트 (벡터 검색 &amp; 출처 시각화)</span>
+                </div>
+                <div style="padding:20px;background:#f8fafc;flex:1;display:flex;flex-direction:column;gap:12px;">
+                  <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;font-size:13.5px;color:#0f172a;line-height:1.5;">
+                    <span style="font-weight:800;color:var(--accent);">AI 답변:</span> 서초구 AI 위원회 운영 규정에 따라 반기별 정기 회의를 개최합니다.
+                    <span style="background:#dbeafe;color:#1d4ed8;font-weight:800;padding:1px 6px;border-radius:4px;font-size:12px;">[출처 1]</span>
+                  </div>
+                  <div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:12px 14px;">
+                    <div style="font-size:12px;font-weight:800;color:var(--accent-dark);margin-bottom:8px;">벡터 검색 매칭 &amp; 근거 문서 시각화</div>
+                    <div style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;">
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        <span style="width:130px;font-weight:700;color:#334155;">운영조례 제7조</span>
+                        <div style="flex:1;height:10px;background:#dbeafe;border-radius:999px;overflow:hidden;"><div style="width:94%;height:100%;background:#2563eb;"></div></div>
+                        <span style="font-weight:800;color:#2563eb;">94%</span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        <span style="width:130px;font-weight:700;color:#334155;">시행규칙 별표2</span>
+                        <div style="flex:1;height:10px;background:#dbeafe;border-radius:999px;overflow:hidden;"><div style="width:82%;height:100%;background:#60a5fa;"></div></div>
+                        <span style="font-weight:800;color:#3b82f6;">82%</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="font-size:14px;font-weight:700;color:var(--text-sub);">→ 할루시네이션 해소 · <strong style="color:var(--text-main);">사용자 신뢰성 제고</strong></div>
+                </div>
+              </div>
+
+              <!-- Case 2: Vision AI (YOLO) -->
+              <div class="mockup-win">
+                <div class="mockup-bar">
+                  <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                  <span class="mockup-title">사례 2 · Vision AI (YOLO 객체 인식 시각화)</span>
+                </div>
+                <div style="padding:20px;background:#0f172a;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+                  <svg viewBox="0 0 480 185" style="width:100%;height:auto;border-radius:8px;background:#1e293b;">
+                    <!-- Subtle road/street scene -->
+                    <rect x="0" y="130" width="480" height="55" fill="#334155" />
+                    <line x1="0" y1="158" x2="480" y2="158" stroke="#64748b" stroke-width="3" stroke-dasharray="20 14" />
+                    <!-- Stylized Person -->
+                    <circle cx="115" cy="78" r="12" fill="#94a3b8" />
+                    <rect x="103" y="92" width="24" height="44" rx="6" fill="#94a3b8" />
+                    <!-- Stylized Vehicle -->
+                    <rect x="235" y="88" width="145" height="46" rx="10" fill="#64748b" />
+                    <rect x="255" y="66" width="95" height="28" rx="8" fill="#94a3b8" />
+                    <circle cx="268" cy="134" r="13" fill="#0f172a" stroke="#cbd5e1" stroke-width="3" />
+                    <circle cx="348" cy="134" r="13" fill="#0f172a" stroke="#cbd5e1" stroke-width="3" />
+
+                    <!-- Bounding Box 1: Person -->
+                    <rect x="88" y="54" width="56" height="92" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="2.5" rx="4" />
+                    <rect x="88" y="34" width="92" height="20" fill="#10b981" rx="3" />
+                    <text x="94" y="48" font-size="11.5" font-weight="800" fill="#ffffff">Person 98%</text>
+
+                    <!-- Bounding Box 2: Vehicle -->
+                    <rect x="222" y="54" width="172" height="98" fill="rgba(59,130,246,0.14)" stroke="#3b82f6" stroke-width="2.5" rx="4" />
+                    <rect x="222" y="34" width="102" height="20" fill="#3b82f6" rx="3" />
+                    <text x="228" y="48" font-size="11.5" font-weight="800" fill="#ffffff">Vehicle 95%</text>
+                  </svg>
+                  <div style="font-size:14px;font-weight:700;color:#cbd5e1;">→ 인식 태그·바운딩 박스로 <strong style="color:#ffffff;">AI 분석 결과를 직관적으로 전달</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timing Guidance Banner -->
+            <div style="background:var(--amber-soft);border:1.5px solid var(--amber-border);border-radius:14px;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <span class="tag" style="background:var(--amber);color:#fff;font-size:13px;">적용 시점 주의</span>
+                <span style="font-size:17px;font-weight:800;color:#92400e;">시각화는 시스템 구현도 90% 이후 ‘디자인 최적화 단계’에서 적용 권장</span>
+              </div>
+              <span style="font-size:14px;font-weight:600;color:#b45309;">초기 매몰 시 기술 스택 선택에 장애 발생</span>
+            </div>
+          </div>
+          <div class="deck-footer-brand">서울 중구청 AI활용 역량강화 특강</div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 11: AI와 소통하는 3가지 요소                           -->
+        <!-- ========================================================= -->
+        <section class="slide" data-preserve-card-color data-part="PART 2 · AI를 활용한 개발 방법론" data-title="AI와 소통하는 3가지 요소">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge p2">PART 2 · AI를 활용한 개발 방법론</div>
+              <h2 class="slide-title">AI와 소통하는 3가지 요소</h2>
+              <p class="slide-sub">개요는 육하원칙에 입각해 적듯, 프롬프트 3단 구조로 요구사항을 AI에게 명확하게 전달합니다</p>
+            </div>
+            <div class="slide-num-badge">11 / 19</div>
+          </div>
+
+          <div class="slide-body">
+            <div style="display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;align-items:stretch;gap:8px;height:345px;">
+              <!-- Step 1 -->
+              <div class="card" style="border-top:6px solid #2563eb;justify-content:space-between;">
+                <div>
+                  <div style="font-size:14px;font-weight:800;color:#2563eb;letter-spacing:0.06em;">STEP 01 · CONTEXT</div>
+                  <div style="font-size:40px;font-weight:900;color:var(--text-main);margin-top:8px;">상태</div>
+                  <div style="font-size:17px;font-weight:700;color:var(--text-sub);margin-top:4px;">배경 · 현재 상황</div>
+                </div>
+                <div style="background:var(--bg-soft);border-radius:12px;padding:18px;font-size:16px;color:var(--text-sub);line-height:1.55;">
+                  프로젝트가 어떤 배경에서 시작되었고, 지금 어떤 상태인지 명확히 설명
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#94a3b8;">+</div>
+
+              <!-- Step 2 -->
+              <div class="card" style="border-top:6px solid #0284c7;justify-content:space-between;">
+                <div>
+                  <div style="font-size:14px;font-weight:800;color:#0284c7;letter-spacing:0.06em;">STEP 02 · GOAL</div>
+                  <div style="font-size:40px;font-weight:900;color:var(--text-main);margin-top:8px;">결과</div>
+                  <div style="font-size:17px;font-weight:700;color:var(--text-sub);margin-top:4px;">목표 · 기대 성과</div>
+                </div>
+                <div style="background:var(--bg-soft);border-radius:12px;padding:18px;font-size:16px;color:var(--text-sub);line-height:1.55;">
+                  궁극적으로 얻고자 하는 결과물과 <br>업무 성과가 무엇인지 정의
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#94a3b8;">+</div>
+
+              <!-- Step 3 -->
+              <div class="card" style="border-top:6px solid #4f46e5;justify-content:space-between;">
+                <div>
+                  <div style="font-size:14px;font-weight:800;color:#4f46e5;letter-spacing:0.06em;">STEP 03 · REQUIREMENT</div>
+                  <div style="font-size:40px;font-weight:900;color:var(--text-main);margin-top:8px;">필요</div>
+                  <div style="font-size:17px;font-weight:700;color:var(--text-sub);margin-top:4px;">구체적 요구사항</div>
+                </div>
+                <div style="background:var(--bg-soft);border-radius:12px;padding:18px;font-size:16px;color:var(--text-sub);line-height:1.55;">
+                  현재 상태에서 목표 결과를 만들기 위해 필요한 기능·조건·제약사항 제시
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-quote">
+            <span>상태(배경) + 결과(목표) + 필요(요구사항)</span>
+            <span style="font-size:14px;font-weight:700;color:var(--accent);">3요소로 구조화하면 AI의 기획·구현 정확도가 비약적으로 상승</span>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 12: 개발은 구현으로 끝나지 않습니다 (SPOTLIGHT 3)      -->
+        <!-- ========================================================= -->
+        <section class="slide" data-part="PART 2 · AI를 활용한 개발 방법론" data-title="개발은 구현으로 끝나지 않습니다">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge p2">PART 2 · AI를 활용한 개발 방법론</div>
+              <h2 class="slide-title">개발은 구현으로 끝나지 않습니다</h2>
+              <p class="slide-sub">전체 개발 생명주기에서 가장 큰 비중을 차지하는 것은 ‘운영과 유지보수’입니다</p>
+            </div>
+            <div class="slide-num-badge">12 / 19</div>
+          </div>
+
+          <div class="slide-body" style="gap:28px;">
+            <!-- 5 Stages Flow -->
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;">
+              <div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:16px;text-align:center;">
+                <div style="font-size:12px;font-weight:800;color:#2563eb;">STAGE 1</div>
+                <div style="font-size:20px;font-weight:900;margin-top:4px;">기획</div>
+              </div>
+              <div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:16px;text-align:center;">
+                <div style="font-size:12px;font-weight:800;color:#2563eb;">STAGE 2</div>
+                <div style="font-size:20px;font-weight:900;margin-top:4px;">구현</div>
+              </div>
+              <div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:16px;text-align:center;">
+                <div style="font-size:12px;font-weight:800;color:#2563eb;">STAGE 3</div>
+                <div style="font-size:20px;font-weight:900;margin-top:4px;">테스트</div>
+              </div>
+              <div style="background:#f0f9ff;border:1.5px solid #7dd3fc;border-radius:12px;padding:16px;text-align:center;">
+                <div style="font-size:12px;font-weight:800;color:#0284c7;">STAGE 4</div>
+                <div style="font-size:20px;font-weight:900;margin-top:4px;">최적화</div>
+              </div>
+              <div style="background:#0f172a;border:1.5px solid #0f172a;border-radius:12px;padding:16px;text-align:center;color:#fff;">
+                <div style="font-size:12px;font-weight:800;color:#93c5fd;">STAGE 5</div>
+                <div style="font-size:20px;font-weight:900;margin-top:4px;">유지보수</div>
+              </div>
+            </div>
+
+            <!-- 30 : 30 : 40 Stacked Proportional Visual -->
+            <div>
+              <div style="display:flex;height:112px;border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(15,23,42,0.12);">
+                <div style="width:30%;background:#3b82f6;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                  <span style="font-size:38px;font-weight:900;">30%</span>
+                  <span style="font-size:14px;font-weight:700;opacity:0.95;">기획 · 구현 · 테스트</span>
+                </div>
+                <div style="width:30%;background:#0284c7;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:3px solid #fff;">
+                  <span style="font-size:38px;font-weight:900;">30%</span>
+                  <span style="font-size:14px;font-weight:700;opacity:0.95;">최적화 · 오류 수정</span>
+                </div>
+                <div style="width:40%;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:3px solid #fff;">
+                  <span style="font-size:42px;font-weight:900;color:#60a5fa;">40%</span>
+                  <span style="font-size:15px;font-weight:700;">운영 · 유지보수 (개선의 반복)</span>
+                </div>
+              </div>
+
+              <!-- Warning bar if neglected -->
+              <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;background:var(--red-soft);border:1.5px solid var(--red-border);border-radius:12px;padding:14px 22px;">
+                <span style="font-size:16px;font-weight:800;color:#991b1b;">⚠️ 기획 단계에서 유지보수를 고려하지 않으면?</span>
+                <span style="font-size:18px;font-weight:900;color:var(--red);">유지보수 비중 40% → 60~80%로 폭증</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-quote">
+            <span>“만드는 것보다 오래 운영하는 것이 어렵습니다.”</span>
+            <span style="font-size:14px;font-weight:700;color:var(--text-sub);">초기 기획부터 운영·수정 구조를 함께 설계</span>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 13: 유지보수까지 고려한 설계                           -->
+        <!-- ========================================================= -->
+        <section class="slide" data-part="PART 2 · AI를 활용한 개발 방법론" data-title="유지보수까지 고려한 설계">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge p2">PART 2 · AI를 활용한 개발 방법론</div>
+              <h2 class="slide-title">유지보수까지 고려한 설계</h2>
+              <p class="slide-sub">저는 개발 난이도가 아니라, 장기 운영 시 ‘통제권’을 기준으로 배포 방식을 선택합니다</p>
+            </div>
+            <div class="slide-num-badge">13 / 19</div>
+          </div>
+
+          <div class="slide-body">
+            <table class="comp-table deployment-comparison">
+              <thead>
+                <tr>
+                  <th>비교 기준</th>
+                  <th class="exe-col">실행형 프로그램 (.exe)</th>
+                  <th class="web-col">웹 서비스 (Web Service)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="crit">배포 · 업데이트</td>
+                  <td>수정할 때마다 프로그램 전체 재배포<br /><span style="font-size:14px;color:#64748b;">구버전 관리 난항 (별도 자동 업데이트 서버 필요)</span></td>
+                  <td class="web-cell">서버 소스 수정만으로 전 사용자 일괄 반영<br /><span style="font-size:14px;color:#2563eb;">항상 최신 버전 유지</span></td>
+                </tr>
+                <tr>
+                  <td class="crit">실행 환경 변수</td>
+                  <td>사용자 PC 환경마다 예상치 못한 오류 다수 발생<br /><span style="font-size:14px;color:#64748b;">사용자 환경 문제도 개발자 책임으로 귀결</span></td>
+                  <td class="web-cell">구동 환경을 서버로 한정해 외부 변수 최소화<br /><span style="font-size:14px;color:#2563eb;">안정적인 동일 동작 보장</span></td>
+                </tr>
+                <tr>
+                  <td class="crit">운영비용</td>
+                  <td class="cost-cell">시스템 운영 비용이 없거나 저렴<br /><span style="font-size:14px;color:#15803d;">운영에 따른 비용 부담이 적음</span></td>
+                  <td style="background:#fff;color:#111;">기본 운영비용 발생 및 사용량에 비례해 증가<br /><span style="font-size:14px;color:#475569;">서버비, 통신비(트래픽), 도메인 비용 등</span></td>
+                </tr>
+                <tr>
+                  <td class="crit">보안 및 관리</td>
+                  <td class="cost-cell">프로그램 코드에 보안 문제가 없다면 위험도 낮음<br /><span style="font-size:14px;color:#15803d;">프로그램 완성 및 배포 후에는 추가 관리 부담 적음</span></td>
+                  <td style="background:#fff;color:#111;">외부 해킹 및 취약점에 따른 관리 부담 높음<br /><span style="font-size:14px;color:#475569;">웹 기술 스택(Java, PHP 등)의 취약점 및 사이버 공격에 노출</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="key-quote">
+            <span>각 방식의 장단점을 비교하되, 장기 유지관리 비용을 기획 단계에서 반드시 검토</span>
+            <span style="font-size:14px;font-weight:700;color:var(--accent);">EXE vs WEB</span>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 14: 개발 규모에 따라 접근법도 다릅니다                   -->
+        <!-- ========================================================= -->
+        <section class="slide" data-static-slide data-part="PART 2 · AI를 활용한 개발 방법론" data-title="개발 규모에 따라 접근법도 다릅니다">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge p2">PART 2 · AI를 활용한 개발 방법론</div>
+              <h2 class="slide-title">개발 규모에 따라 접근법도 다릅니다</h2>
+              <p class="slide-sub">단일 프로그램과 상호 연계 시스템은 기획서 작성 방식부터 달라야 합니다</p>
+            </div>
+            <div class="slide-num-badge">14 / 19</div>
+          </div>
+
+          <div class="slide-body">
+            <div class="grid-2" style="gap:30px;height:400px;">
+              <!-- Simple Project -->
+              <div class="card soft" style="justify-content:space-between;padding:32px;">
+                <div>
+                  <span class="tag" style="background:#64748b;color:#fff;margin-bottom:14px;">TYPE A · 단일 구동</span>
+                  <h3 style="font-size:28px;font-weight:900;">단순 개발</h3>
+                  <p style="font-size:16px;color:var(--text-sub);margin-top:6px;">독립적으로 동작하는 하나의 프로그램</p>
+                </div>
+
+                <!-- Simple Architecture Diagram -->
+                <div style="background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:24px;display:flex;align-items:center;justify-content:space-between;">
+                  <div style="background:#f1f5f9;border-radius:10px;padding:14px 16px;text-align:center;font-size:15px;font-weight:800;">3요소<br /><span style="font-size:12px;color:#64748b;">상태·결과·필요</span></div>
+                  <div style="font-size:22px;font-weight:900;color:#94a3b8;">→</div>
+                  <div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:14px 16px;text-align:center;font-size:15px;font-weight:800;color:var(--accent-dark);">AI 기획서<br /><span style="font-size:12px;">단일 문서</span></div>
+                  <div style="font-size:22px;font-weight:900;color:#94a3b8;">→</div>
+                  <div style="background:#0f172a;color:#fff;border-radius:10px;padding:14px 16px;text-align:center;font-size:15px;font-weight:800;">단독 실행<br /><span style="font-size:12px;color:#94a3b8;">빠른 구현</span></div>
+                </div>
+
+                <div style="font-size:15.5px;font-weight:700;color:var(--text-sub);">
+                  ✓ 3요소만 정리해 생성형 AI에게 바로 기획서 작성 요청
+                </div>
+              </div>
+
+              <!-- Complex Project -->
+              <div class="card accent" style="border-width:2px;justify-content:space-between;padding:32px;">
+                <div>
+                  <span class="tag" style="background:var(--accent);color:#fff;margin-bottom:14px;">TYPE B · 상호 연계 시스템</span>
+                  <h3 style="font-size:28px;font-weight:900;color:var(--accent-dark);">복잡한 프로젝트</h3>
+                  <p style="font-size:16px;color:var(--text-sub);margin-top:6px;">프론트엔드·백엔드·DB가 유기적으로 연결되는 구조</p>
+                </div>
+
+                <!-- Complex Architecture SVG -->
+                <div style="background:#fff;border:1.5px solid var(--accent-border);border-radius:14px;padding:18px 20px;">
+                  <svg viewBox="0 0 460 110" style="width:100%;height:auto;display:block;">
+                    <rect x="8" y="28" width="112" height="54" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+                    <text x="64" y="53" text-anchor="middle" font-size="14" font-weight="800" fill="#1d4ed8">Frontend</text>
+                    <text x="64" y="71" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">사용자 화면</text>
+
+                    <line x1="120" y1="55" x2="168" y2="55" stroke="#2563eb" stroke-width="2.5" />
+                    <polygon points="168,55 160,50 160,60" fill="#2563eb" />
+                    <polygon points="120,55 128,50 128,60" fill="#2563eb" />
+
+                    <rect x="172" y="28" width="116" height="54" rx="10" fill="#1d4ed8" />
+                    <text x="230" y="53" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">Backend</text>
+                    <text x="230" y="71" text-anchor="middle" font-size="11" font-weight="600" fill="#bfdbfe">로직 · API · AI</text>
+
+                    <line x1="288" y1="55" x2="336" y2="55" stroke="#2563eb" stroke-width="2.5" />
+                    <polygon points="336,55 328,50 328,60" fill="#2563eb" />
+                    <polygon points="288,55 296,50 296,60" fill="#2563eb" />
+
+                    <rect x="340" y="28" width="112" height="54" rx="10" fill="#0f172a" />
+                    <text x="396" y="53" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">Database</text>
+                    <text x="396" y="71" text-anchor="middle" font-size="11" font-weight="600" fill="#94a3b8">데이터 저장·동기화</text>
+                  </svg>
+                </div>
+
+                <div style="font-size:15.5px;font-weight:800;color:var(--accent-dark);">
+                  ✓ 3요소 기반으로 <span style="text-decoration:underline;">BRD · PRD · TRD</span> 체계적 문서화 필수
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="deck-footer-brand">서울 중구청 AI활용 역량강화 특강</div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 15: 복잡한 개발은 문서에서 시작됩니다 (SPOTLIGHT 4)     -->
+        <!-- ========================================================= -->
+        <section class="slide" data-preserve-card-color data-part="PART 2 · AI를 활용한 개발 방법론" data-title="복잡한 개발은 문서에서 시작됩니다">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge p2">PART 2 · AI를 활용한 개발 방법론</div>
+              <h2 class="slide-title">복잡한 개발은 문서에서 시작됩니다</h2>
+              <p class="slide-sub">목적·기능·기술을 문서로 분리하면 AI가 프로젝트 끝까지 일관되게 개발합니다</p>
+            </div>
+            <div class="slide-num-badge">15 / 19</div>
+          </div>
+
+          <div class="slide-body">
+            <div style="display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:stretch;gap:6px;height:340px;">
+              <!-- BRD -->
+              <div class="card" style="background:linear-gradient(180deg,#eff6ff 0%,#ffffff 42%);border-color:#93c5fd;border-width:2px;justify-content:space-between;">
+                <div>
+                  <div style="font-size:48px;font-weight:900;color:#2563eb;letter-spacing:-0.03em;line-height:1;">BRD</div>
+                  <div style="font-size:13px;font-weight:700;color:#64748b;margin-top:6px;">Business Requirements Document</div>
+                </div>
+                <div style="background:#2563eb;color:#fff;border-radius:10px;padding:12px 16px;font-size:20px;font-weight:800;text-align:center;">
+                  왜 만드는가 (WHY)
+                </div>
+                <div style="font-size:15.5px;color:var(--text-sub);line-height:1.55;">
+                  • 추진 배경 및 업무 문제 정의<br />
+                  • 궁극적 목표와 기대 효과<br />
+                  • 프로젝트 범위 및 기능 한계
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#2563eb;">+</div>
+
+              <!-- PRD -->
+              <div class="card" style="background:linear-gradient(180deg,#f0f9ff 0%,#ffffff 42%);border-color:#7dd3fc;border-width:2px;justify-content:space-between;">
+                <div>
+                  <div style="font-size:48px;font-weight:900;color:#0284c7;letter-spacing:-0.03em;line-height:1;">PRD</div>
+                  <div style="font-size:13px;font-weight:700;color:#64748b;margin-top:6px;">Product Requirements Document</div>
+                </div>
+                <div style="background:#0284c7;color:#fff;border-radius:10px;padding:12px 16px;font-size:20px;font-weight:800;text-align:center;">
+                  무엇을 만드는가 (WHAT)
+                </div>
+                <div style="font-size:15.5px;color:var(--text-sub);line-height:1.55;">
+                  • 필수·편의 기능 명세 및 우선순위<br />
+                  • 사용자 시나리오 및 화면 흐름<br />
+                  • 예외 처리 기준 정의
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#0284c7;">+</div>
+
+              <!-- TRD -->
+              <div class="card" style="background:linear-gradient(180deg,#eef2ff 0%,#ffffff 42%);border-color:#a5b4fc;border-width:2px;justify-content:space-between;">
+                <div>
+                  <div style="font-size:48px;font-weight:900;color:#4f46e5;letter-spacing:-0.03em;line-height:1;">TRD</div>
+                  <div style="font-size:13px;font-weight:700;color:#64748b;margin-top:6px;">Technical Requirements Document</div>
+                </div>
+                <div style="background:#4f46e5;color:#fff;border-radius:10px;padding:12px 16px;font-size:20px;font-weight:800;text-align:center;">
+                  어떻게 만드는가 (HOW)
+                </div>
+                <div style="font-size:15.5px;color:var(--text-sub);line-height:1.55;">
+                  • 기술 스택 및 시스템 아키텍처<br />
+                  • DB 스키마 및 API 설계<br />
+                  • 배포·운영 및 유지보수 구조
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-quote">
+            <span>“좋은 기획이 좋은 코드를 만듭니다.”</span>
+            <span style="font-size:14px;font-weight:700;color:var(--accent);">비전공자가 코딩 문법 대신 집중해야 할 단 하나의 영역</span>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 16: AI 하나의 답변을 믿지 마세요                       -->
+        <!-- ========================================================= -->
+        <section class="slide" data-part="PART 2 · AI를 활용한 개발 방법론" data-title="AI 하나의 답변을 믿지 마세요">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge p2">PART 2 · AI를 활용한 개발 방법론</div>
+              <h2 class="slide-title">AI의 답변을 믿지 마세요</h2>
+              <p class="slide-sub">프론티어 3사 모델에 동일한 프롬프트를 투입해 교차 비교하며 기획서를 다듬습니다</p>
+            </div>
+            <div class="slide-num-badge">16 / 19</div>
+          </div>
+
+          <div class="slide-body">
+            <div class="card soft" style="padding:22px 30px;">
+              <svg viewBox="0 0 1060 330" style="width:100%;max-height:315px;height:auto;display:block;">
+                <!-- Input Box -->
+                <g data-review-step style="--review-delay:.28s">
+                <rect x="16" y="105" width="210" height="120" rx="16" fill="#0f172a" />
+                <text x="121" y="150" text-anchor="middle" font-size="18" font-weight="800" fill="#ffffff">동일 프롬프트</text>
+                <text x="121" y="178" text-anchor="middle" font-size="14" font-weight="600" fill="#93c5fd">상태 · 결과 · 필요</text>
+                <text x="121" y="202" text-anchor="middle" font-size="13" font-weight="500" fill="#cbd5e1">기획서 작성 요청</text>
+
+                <!-- Fan-out Arrows -->
+                </g>
+                <path data-review-step pathLength="1" style="--review-delay:.57s" d="M 226 165 C 280 165, 290 60, 354 60" fill="none" stroke="#64748b" stroke-width="3" />
+                <path data-review-step pathLength="1" style="--review-delay:.57s" d="M 226 165 L 354 165" fill="none" stroke="#64748b" stroke-width="3" />
+                <path data-review-step pathLength="1" style="--review-delay:.57s" d="M 226 165 C 280 165, 290 270, 354 270" fill="none" stroke="#64748b" stroke-width="3" />
+
+                <!-- Model 1: ChatGPT -->
+                <g data-review-step style="--review-delay:1.05s">
+                <rect x="358" y="20" width="230" height="80" rx="14" fill="#ffffff" stroke="#10b981" stroke-width="2.5" />
+                <circle cx="390" cy="60" r="10" fill="#10b981" />
+                <text x="414" y="55" font-size="20" font-weight="900" fill="#0f172a">ChatGPT</text>
+                <text x="414" y="77" font-size="13" font-weight="600" fill="#64748b">기획안 A 도출</text>
+
+                <!-- Model 2: Gemini -->
+                <rect x="358" y="125" width="230" height="80" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" />
+                <circle cx="390" cy="165" r="10" fill="#2563eb" />
+                <text x="414" y="160" font-size="20" font-weight="900" fill="#0f172a">Gemini</text>
+                <text x="414" y="182" font-size="13" font-weight="600" fill="#64748b">기획안 B 도출</text>
+
+                <!-- Model 3: Claude -->
+                <rect x="358" y="230" width="230" height="80" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2.5" />
+                <circle cx="390" cy="270" r="10" fill="#d97706" />
+                <text x="414" y="265" font-size="20" font-weight="900" fill="#0f172a">Claude</text>
+                <text x="414" y="287" font-size="13" font-weight="600" fill="#64748b">기획안 C 도출</text>
+
+                <!-- Cross-check vertical connectors -->
+                </g>
+                <g data-review-step style="--review-delay:1.53s">
+                <line x1="612" y1="60" x2="612" y2="270" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5 4" />
+                <text x="700" y="270" text-anchor="middle" font-size="13" font-weight="800" fill="#2563eb">교차 비교 · 상호 검토</text>
+
+                <!-- Fan-in Arrows -->
+                </g>
+                <path data-review-step pathLength="1" style="--review-delay:1.83s" d="M 588 60 C 685 60, 695 165, 765 165" fill="none" stroke="#2563eb" stroke-width="3" />
+                <path data-review-step pathLength="1" style="--review-delay:1.83s" d="M 588 165 L 765 165" fill="none" stroke="#2563eb" stroke-width="3" />
+                <path data-review-step pathLength="1" style="--review-delay:1.83s" d="M 588 270 C 685 270, 695 165, 765 165" fill="none" stroke="#2563eb" stroke-width="3" />
+                <polygon data-review-step style="--review-delay:2.31s" points="772,165 758,157 758,173" fill="#2563eb" />
+
+                <!-- Output Box -->
+                <g data-review-step style="--review-delay:2.41s">
+                <rect x="776" y="95" width="268" height="140" rx="16" fill="#2563eb" />
+                <text x="910" y="146" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff">최종 검증 기획서</text>
+                <text x="910" y="178" text-anchor="middle" font-size="14.5" font-weight="600" fill="#dbeafe">각 모델의 강점 결합</text>
+                <text x="910" y="202" text-anchor="middle" font-size="14.5" font-weight="600" fill="#dbeafe">누락·오류 사전 차단</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="key-quote">
+            <span>확장 팁 : 별도의 AI Agent 시스템을 구축해 3개 모델이 서로의 의견을 자동 검토하도록 구성 가능</span>
+            <span style="font-size:14px;font-weight:700;color:var(--accent);">멀티 모델 교차 검증</span>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 17: 구현은 AI에게, 검증은 사람과 AI가                    -->
+        <!-- ========================================================= -->
+        <section class="slide" data-preserve-card-color data-part="PART 2 · AI를 활용한 개발 방법론" data-title="구현은 AI에게, 검증은 사람과 AI가">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge p2">PART 2 · AI를 활용한 개발 방법론</div>
+              <h2 class="slide-title">구현은 AI에게, 검증은 사람과 AI가</h2>
+              <p class="slide-sub">개발 언어 문법을 외우지 않고, 현상을 설명하며 반복 수정해 완성도를 높입니다</p>
+            </div>
+            <div class="slide-num-badge">17 / 19</div>
+          </div>
+
+          <div class="slide-body">
+            <!-- 5-Step Loop Visual -->
+            <div style="position:relative;padding:24px 10px 64px 10px;">
+              <div data-feedback-loop style="display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1fr 30px 1fr;align-items:stretch;gap:4px;">
+                <div class="card soft" style="padding:22px 16px;text-align:center;border-top:5px solid #0f172a;">
+                  <div style="font-size:12px;font-weight:800;color:#64748b;">STEP 1</div>
+                  <div style="font-size:21px;font-weight:900;margin:10px 0 8px;">기획서 작성</div>
+                  <div style="font-size:13.5px;color:var(--text-sub);line-height:1.45;">전체 개발 계획 문서화</div>
+                  <div class="tag" style="margin-top:auto;background:#e2e8f0;color:#334155;">사람·AI 협업</div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#94a3b8;">→</div>
+
+                <div class="card accent" style="padding:22px 16px;text-align:center;border-top:5px solid #2563eb;">
+                  <div style="font-size:12px;font-weight:800;color:#2563eb;">STEP 2</div>
+                  <div style="font-size:21px;font-weight:900;margin:10px 0 8px;color:var(--accent-dark);">코딩 Agent</div>
+                  <div style="font-size:13.5px;color:var(--text-sub);line-height:1.45;">기획서대로 코드 구현</div>
+                  <div class="tag" style="margin-top:auto;background:#2563eb;color:#fff;">AI Agent</div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#94a3b8;">→</div>
+
+                <div class="card soft" style="padding:22px 16px;text-align:center;border-top:5px solid #0284c7;">
+                  <div style="font-size:12px;font-weight:800;color:#0284c7;">STEP 3</div>
+                  <div style="font-size:21px;font-weight:900;margin:10px 0 8px;">실행</div>
+                  <div style="font-size:13.5px;color:var(--text-sub);line-height:1.45;">실제 구동 및 시나리오 테스트</div>
+                  <div class="tag" style="margin-top:auto;background:#e0f2fe;color:#0369a1;">실제 환경</div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#94a3b8;">→</div>
+
+                <div class="card success" style="padding:22px 16px;text-align:center;border-top:5px solid #059669;">
+                  <div style="font-size:12px;font-weight:800;color:#059669;">STEP 4</div>
+                  <div style="font-size:21px;font-weight:900;margin:10px 0 8px;color:#065f46;">검증</div>
+                  <div style="font-size:13.5px;color:#047857;line-height:1.45;">정상 동작 및 오류 케이스 확인</div>
+                  <div class="tag" style="margin-top:auto;background:#059669;color:#fff;">사람 + AI</div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#94a3b8;">→</div>
+
+                <div class="card" style="padding:22px 16px;text-align:center;border-top:5px solid #4f46e5;background:#eef2ff;border-color:#c7d2fe;">
+                  <div style="font-size:12px;font-weight:800;color:#4f46e5;">STEP 5</div>
+                  <div style="font-size:21px;font-weight:900;margin:10px 0 8px;color:#3730a3;">부분 수정</div>
+                  <div style="font-size:13.5px;color:#4338ca;line-height:1.45;">문제 ‘현상’을 개선</div><br>
+                  <div class="tag" style="margin-top:auto;background:#4f46e5;color:#fff;">반복 개선</div>
+                </div>
+              </div>
+
+              <!-- Feedback Loop Return Arrow SVG -->
+              <svg data-loop-return viewBox="0 0 1120 62" style="width:100%;height:56px;margin-top:8px;display:block;">
+                <path d="M 1015 4 L 1015 38 C 1015 46, 1008 50, 1000 50 L 348 50 C 340 50, 334 46, 334 38 L 334 10" fill="none" stroke="#4f46e5" stroke-width="3" stroke-dasharray="7 5" />
+                <path data-loop-signal pathLength="1" d="M 1015 4 L 1015 38 C 1015 46, 1008 50, 1000 50 L 348 50 C 340 50, 334 46, 334 38 L 334 10" fill="none" stroke="#818cf8" stroke-width="5" stroke-linecap="round" stroke-dasharray=".075 1" />
+                <polygon points="334,4 326,18 342,18" fill="#4f46e5" />
+                <rect x="520" y="34" width="310" height="28" rx="14" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5" />
+                <text x="675" y="53" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4338ca">오류 현상 설명 → 코딩 Agent 재수정 루프</text>
+              </svg>
+            </div>
+          </div>
+          <div class="deck-footer-brand">서울 중구청 AI활용 역량강화 특강</div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 18: AI 시대의 개발 경쟁력 3가지                        -->
+        <!-- ========================================================= -->
+        <section class="slide" data-preserve-card-color data-part="PART 3 · AI 시대의 핵심 경쟁력" data-title="AI 시대의 개발 경쟁력 3가지">
+          <div class="slide-header">
+            <div>
+              <div class="part-badge p3">PART 3 · AI 시대의 핵심 경쟁력</div>
+              <h2 class="slide-title">AI 시대의 개발 경쟁력 3가지</h2>
+              <p class="slide-sub">바이브코딩 실습에 앞서 반드시 갖춰야 할 비전공자·실무자의 핵심 역량</p>
+            </div>
+            <div class="slide-num-badge">18 / 19</div>
+          </div>
+
+          <div class="slide-body">
+            <div class="grid-3" data-sequential-flow style="height:415px;">
+              <!-- Pillar 1 -->
+              <div class="card" style="border-top:6px solid #2563eb;justify-content:space-between;padding:30px 26px;">
+                <div>
+                  <div style="font-size:44px;font-weight:900;color:#bfdbfe;line-height:1;">01</div>
+                  <h3 style="font-size:24px;font-weight:900;color:var(--text-main);margin-top:14px;line-height:1.3;">불편함을 느끼는<br />감수성</h3>
+                  <p style="font-size:15.5px;color:var(--text-sub);margin-top:14px;line-height:1.6;">
+                    관성과 습관 속에 가려진 작은 불편을 포착하는 힘. 혁신은 대부분 사소한 불편의 개선에서 시작됩니다.
+                  </p>
+                </div>
+                <div style="background:var(--accent-soft);border-radius:10px;padding:12px 16px;font-size:15px;font-weight:800;color:var(--accent-dark);">
+                  “프로 불편러”가 문제 정의의 출발점
+                </div>
+              </div>
+
+              <!-- Pillar 2 -->
+              <div class="card" style="border-top:6px solid #4f46e5;justify-content:space-between;padding:30px 26px;">
+                <div>
+                  <div style="font-size:44px;font-weight:900;color:#c7d2fe;line-height:1;">02</div>
+                  <h3 style="font-size:24px;font-weight:900;color:var(--text-main);margin-top:14px;line-height:1.3;">문제의 본질을<br />파악하는 관점</h3>
+                  <p style="font-size:15.5px;color:var(--text-sub);margin-top:14px;line-height:1.6;">
+                    불편을 일으키는 ‘정확한 원인’이 무엇인지 짚어내고 문제를 정확히 정의할수록 결과물도 좋아집니다.</p>
+                </div>
+                <div style="background:#eef2ff;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:800;color:#4338ca;">
+                  정확한 원인 정의 = 만족스러운 개발 결과물
+                </div>
+              </div>
+
+              <!-- Pillar 3 -->
+              <div class="card" style="border-top:6px solid #059669;justify-content:space-between;padding:30px 26px;">
+                <div>
+                  <div style="font-size:44px;font-weight:900;color:#a7f3d0;line-height:1;">03</div>
+                  <h3 style="font-size:24px;font-weight:900;color:var(--text-main);margin-top:14px;line-height:1.3;">효율적으로<br />해결하는 지식</h3>
+                  <p style="font-size:15.5px;color:var(--text-sub);margin-top:14px;line-height:1.6;">
+                    쓰기 위해 AI를 넣는 <strong>기술 과적합</strong>을 경계하세요. <br>기존 로직·레거시 방식이 더 나은 경우가 많습니다.
+                  </p>
+                </div>
+                <div style="background:var(--green-soft);border-radius:10px;padding:12px 16px;font-size:15px;font-weight:800;color:#065f46;">
+                  “AI 없이 풀 수 있는가?” 먼저 검토
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="deck-footer-brand">서울 중구청 AI활용 역량강화 특강</div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 19: CLOSING & 실습 전환                               -->
+        <!-- ========================================================= -->
+        <section class="slide closing" data-part="PART 3 · AI 시대의 핵심 경쟁력" data-title="AI를 잘 쓰는 것보다 중요한 것">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:14px;font-weight:700;letter-spacing:0.08em;color:#93c5fd;background:rgba(59,130,246,0.18);border:1px solid rgba(147,197,253,0.3);padding:6px 14px;border-radius:999px;">CLOSING · KEY TAKEAWAYS</span>
+            <span style="font-size:15px;font-weight:700;color:#94a3b8;">19 / 19</span>
+          </div>
+
+          <div style="margin:auto 0;">
+            <h2 style="font-size:48px;font-weight:900;letter-spacing:-0.03em;line-height:1.2;margin-bottom:26px;">
+              AI를 잘 쓰는 사람의 핵심 역량
+            </h2>
+
+            <!-- 3-Step Flow -->
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:36px;">
+              <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);padding:14px 24px;border-radius:12px;font-size:21px;font-weight:800;">불편 발견</div>
+              <span style="font-size:24px;color:#60a5fa;font-weight:900;">→</span>
+              <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);padding:14px 24px;border-radius:12px;font-size:21px;font-weight:800;">문제의 본질 정의</div>
+              <span style="font-size:24px;color:#60a5fa;font-weight:900;">→</span>
+              <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);padding:14px 24px;border-radius:12px;font-size:21px;font-weight:800;">효율적 해결</div>
+              <span style="font-size:24px;color:#34d399;font-weight:900;">=</span>
+              <div style="background:#2563eb;padding:14px 28px;border-radius:12px;font-size:21px;font-weight:900;box-shadow:0 8px 24px rgba(37,99,235,0.45);">AI 시대 인재</div>
+            </div>
+
+
+          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.16);padding-top:22px;">
+            <div style="font-size:22px;font-weight:800;color:#93c5fd;">
+              ▶ 이제 직접 바이브코딩으로 프로그램을 만들어 보겠습니다.
+            </div>
+            <div style="font-size:15px;color:#94a3b8;font-weight:600;">
+              서초구청 스마트도시과 홍성민 주무관
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Navigation Controls -->
+  <div id="controls" aria-label="슬라이드 제어">
+    <button class="ctrl-btn" id="btn-home" title="첫 슬라이드로">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+    </button>
+    <div class="ctrl-sep"></div>
+    <button class="ctrl-btn" id="btn-prev" title="이전 슬라이드 (←)">◀</button>
+    <span id="slide-counter">01 / 19</span>
+    <button class="ctrl-btn" id="btn-next" title="다음 슬라이드 (→ / Space)">▶</button>
+    <div class="ctrl-sep"></div>
+    <span id="part-indicator">PART 1 · 개발 방향성과 철학</span>
+    <div class="ctrl-sep"></div>
+    <button class="ctrl-btn" id="btn-fs" title="전체 화면 (F)">⛶</button>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const track = document.getElementById('track');
+      const deckFrame = document.getElementById('deck-frame');
+      const progressBar = document.getElementById('progress-bar');
+      const counter = document.getElementById('slide-counter');
+      const partInd = document.getElementById('part-indicator');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnHome = document.getElementById('btn-home');
+      const btnFs = document.getElementById('btn-fs');
+
+      let current = 0;
+
+      // Responsive 16:9 Fit
+      function scaleDeck() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const scale = Math.min((vw - 24) / 1280, (vh - 24) / 720);
+        deckFrame.style.transform = `scale(${Math.max(scale, 0.2)})`;
+      }
+
+      const builds = slides.map(slide => {
+        if (slide.hasAttribute('data-static-slide')) return [];
+        if (slide.hasAttribute('data-coverage-intro')) return [];
+        const instantLaw = slide.querySelector('[data-instant-law-build]');
+        if (instantLaw) return [[instantLaw]];
+        const flows = [...slide.querySelectorAll('[data-convenience-flow]')];
+        if (flows.length) return [...flows[0].children].map((_,i) => flows.map(flow => flow.children[i]));
+        const sequentialRows = [...slide.querySelectorAll('[data-sequential-flow]')];
+        if (sequentialRows.length) {
+          const steps = Math.max(...sequentialRows.map(row => row.children.length));
+          return Array.from({length: steps}, (_, i) =>
+            sequentialRows.map(row => row.children[i]).filter(Boolean)
+          );
+        }
+        const featureCards = [...slide.querySelectorAll('[data-feature-build]')];
+        if (featureCards.length) return featureCards.map(card => [card]);
+        const curves = [...slide.querySelectorAll('.efficiency-curve')];
+        if (curves.length) {
+          const dots = [...slide.querySelectorAll('.efficiency-marker,.roi-dot')];
+          const area = slide.querySelector('.roi-area');
+          const roi = slide.querySelector('[data-roi-cards]')?.children;
+          const insights = slide.querySelector('[data-efficiency-cards]')?.children;
+          const labels = [...slide.querySelectorAll('svg text')].filter(t => /^(\+4|15 \(손익분기\)|35|65|100\+)$/.test(t.textContent.trim()));
+          return curves.map((curve, i) => {
+            dots[i].style.setProperty('--point-delay', curve.style.getPropertyValue('--draw-time'));
+            const cards = insights ? [insights[i]] : roi ? (i===0 ? [roi[0]] : i===2 ? [roi[1],roi[2]] : i===curves.length-1 ? [roi[3],roi[4]] : []) : [];
+            return [curve,dots[i],labels[i],i===curves.length-1?area:null,...cards].filter(Boolean);
+          });
+        }
+        const items = [...slide.querySelectorAll('.grid-2 > *, .grid-3 > *, .grid-4 > *, .big-num')]
+          .filter(el => el.matches('.card, .big-num'));
+        return items.filter(el => !items.some(other => other !== el && other.contains(el))).map(el => [el]);
+      });
+      let build = 0;
+      let buildTimer;
+      function playAutoFlow() {
+        buildTimer = setTimeout(function tick() {
+          if (build >= builds[current].length) return;
+          build++;
+          paintBuild(true);
+          if (build < builds[current].length) {
+            const curve = builds[current][build - 1].find(el => el.matches('.efficiency-curve'));
+            const drawTime = curve ? parseFloat(curve.style.getPropertyValue('--draw-time')) * 1000 : 0;
+            buildTimer = setTimeout(tick, curve ? drawTime + 340 : 580);
+          }
+        }, 550);
+      }
+      function paintBuild(play = false) {
+        builds[current].forEach((group,i) => group.forEach(el => {
+          el.classList.toggle('build-hidden',i>=build);
+          el.classList.toggle('build-play',play && i===build-1);
+          el.classList.toggle('build-done',i<build && !(play && i===build-1));
+        }));
+      }
+      function advance(direction) {
+        clearTimeout(buildTimer);
+        if (direction > 0 && build < builds[current].length) { build++; paintBuild(true); }
+        else if (direction < 0 && build > 0) { build--; paintBuild(); }
+        else if (direction > 0 && current < total - 1) goTo(current + 1);
+        else if (direction < 0 && current > 0) goTo(current - 1, true);
+      }
+
+      function goTo(index, completed = false) {
+        clearTimeout(buildTimer);
+        current = Math.max(0, Math.min(total - 1, index));
+        const autoFlow = slides[current].querySelector('[data-convenience-flow], [data-sequential-flow], [data-efficiency-cards], [data-roi-cards]');
+        build = completed && !autoFlow ? builds[current].length : 0;
+        track.style.transform = `translate3d(-${current * 1280}px, 0, 0)`;
+        const numStr = String(current + 1).padStart(2, '0');
+        counter.textContent = `${numStr} / ${total}`;
+        partInd.textContent = slides[current].dataset.part || '';
+        progressBar.style.width = `${((current + 1) / total) * 100}%`;
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+
+        slides.forEach((s, i) => {
+          s.classList.toggle('active', i === current);
+        });
+        paintBuild();
+        if (autoFlow) playAutoFlow();
+
+        history.replaceState(null, '', `#${current + 1}`);
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      track.addEventListener('click', e => {
+        if (e.target.closest('a,button,input,select,textarea,[role="button"],dialog,summary') || window.getSelection()?.toString()) return;
+        if (build < builds[current].length) advance(1);
+      });
+      btnHome.addEventListener('click', () => goTo(0));
+      btnFs.addEventListener('click', toggleFullscreen);
+
+      // Keyboard Navigation
+      window.addEventListener('keydown', (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]') || e.target.closest?.('input,textarea,select,[contenteditable]') || (e.key === ' ' && e.target.closest?.('button,[role="button"],a'))) return;
+        if (['ArrowRight', 'PageDown', ' '].includes(e.key)) {
+          e.preventDefault();
+          advance(1);
+        } else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) {
+          e.preventDefault();
+          advance(-1);
+        } else if (e.key === 'Home') {
+          goTo(0);
+        } else if (e.key === 'End') {
+          goTo(total - 1);
+        } else if (e.key.toLowerCase() === 'f') {
+          toggleFullscreen();
+        }
+      });
+
+
+      // Init from hash if present
+      const hashSlide = parseInt(location.hash.replace('#', ''), 10);
+      if (!isNaN(hashSlide) && hashSlide >= 1 && hashSlide <= total) {
+        current = hashSlide - 1;
+      }
+
+      window.addEventListener('resize', scaleDeck);
+      scaleDeck();
+      goTo(current);
+    })();
+  </script>
+<style>
+#user-centered-card:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+#user-centered-example{position:fixed;inset:0;margin:auto;width:min(780px,92vw);height:fit-content;max-height:90dvh;padding:clamp(14px,3vw,24px);border:0;border-radius:22px;background:#fff;color:#17233b;box-shadow:0 20px 64px #0006;overflow:auto}
+#user-centered-close{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #dbe7fa;border-radius:50%;background:#eff5ff;color:#2455ad;cursor:pointer;transition:background .16s,color .16s}
+#user-centered-close:hover{background:#2563eb;color:white}
+#user-centered-close:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+#user-centered-example::backdrop{background:#111827b8}
+#user-centered-example img{display:block;width:100%;max-height:70dvh;object-fit:contain;margin-top:12px}
+</style>
+<dialog id="user-centered-example" aria-labelledby="user-centered-example-title">
+  <form method="dialog" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <strong id="user-centered-example-title">사용자를 위한 개발 · 예시</strong>
+    <button id="user-centered-close" type="submit" aria-label="닫기" title="닫기" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </form>
+  <img src="/lecture/user-centered-development-example.svg" alt="사용자를 위한 개발 예시 이미지" width="596" height="335">
+</dialog>
+<script>
+(() => {
+  const card = document.querySelector('#user-centered-card');
+  const dialog = document.querySelector('#user-centered-example');
+  function open() { if (!dialog.open) dialog.showModal(); }
+  card.addEventListener('click', open);
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); open(); }
+  });
+  dialog.addEventListener('keydown', e => e.stopPropagation());
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => card.focus({preventScroll:true}));
+})();
+</script>
+</body>
+</html>
